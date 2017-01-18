@@ -68,6 +68,9 @@ Redirect URIs are a critical part of the OAuth flow. After a user successfully a
 == 3. Authentication
 
 === Obtaining User Consent and Tokens (SDK for Native Mobile App)
+Huami provides SDK for native mobile apps. Ends users does not need to type in their user name and password again, but to simply clicks _agree_ button to grant consent. The SDK launches Huami Mifit app or Huami Amazfit app, which users usually have already installed and signed in to view their activity data on a daily basis.
+
+NOTE: For now, only Android Amazfit app supports SDK. Mifit App and iOS Amazfit app are not supported yet.
 
 === Obtaining User Consent and Tokens (API for Web Site)
 
