@@ -120,7 +120,7 @@ HTTP protocol should be strictly followed, including proper encoding of all the 
 
 |scope=SCOPEs
 |Can be multiple "scope=SCOPE"s.
-Each SCOPE syntax is DATAmonths+PROPERTY+PROPERTY@DEVICE@DEVICE,D9~17,D10~18
+Each SCOPE syntax is DATAmonths+PROPERTY+PROPERTY@DEVICE@DEVICE,D9\~17,D10~18
 |====
 
 |====
@@ -163,6 +163,21 @@ User denying or failed authorization will also be redirected E.g. (see above for
 ----
 httpS://REGISTERed#error=ERROR&state=BLACK_BOX
 ----
+|====
+|ERROR|description
+
+|1
+|(authentication) failure @ Oauth provider
+
+|2
+|failure @ Account System
+
+|3
+|denied by user
+
+|4
+|failure @ Authorization System
+|====
 
 ==== Authorization Code Grant Flow
 ==== Implicit Grant Flow
