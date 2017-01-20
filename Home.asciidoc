@@ -32,9 +32,20 @@ We'd like to help you build website or application by accessing user activity da
 Typically you need to provide information about an application such as:
 
 . Application name
-. An icon for the application
+. Logo (CDN) URLs for the application
 
-. URL to the application’s home page
+ Logo should contain name, and there should be 1 logo per language, such as English, Chinese, Japanese, Korean, and so on.
+ URLs should all be httpS. E.g.
+ httpS://CDN/en.SVG
+ httpS://CDN/zh.SVG
+ Once registered, width/height ratio shouldn't be changed w/O coordination w/ HuaMi.
+
+. (CDN) URLs for users to obtain details of the application during authorization & admin
+
+ There should be 1 URL per language, such as English, Chinese, Japanese, Korean, and so on. E.g.
+ HTTPs://CDN/en.HTML
+ HTTPs://CDN/zh.HTML
+
 . A short description of the application
 . A link to the application’s privacy policy
 . A list of redirect URIs
