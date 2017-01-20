@@ -54,6 +54,10 @@ Typically you need to provide information about an application such as:
 
 Redirect URIs are a critical part of the OAuth flow. After a user successfully authorizes an application, the authorization server will redirect the user back to the application with either an authorization code or access token in the URL. Because the redirect URI will contain sensitive information, it is critical that the service doesn’t redirect the user to arbitrary locations
 
+For users' privacy, URIs should all be httpS.
+
+Unless ending w/ unencoded # or ?, # or ? will be appended. If URI contains unencoded #, ? will be appended unless ending w/ # or ?. Otherwise # will be appended unless ending w/ # or ?.
+
 === Scopes
 
 |====
