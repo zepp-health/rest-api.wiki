@@ -90,6 +90,7 @@ NOTE: For now, only Android Amazfit app supports SDK. Mifit App and iOS Amazfit 
 === Obtaining User Consent and Tokens (Web Site)
 
 Please redirect users to
+[source,http,options="wrap"]
 ----
 httpS://user.HuaMi.com/Oauth/index.html#/?login_hint=USER&client_id=3rdPARTY&state=BLACK_BOX&redirect_uri=1REGISTERed&token=TOKENs&scope=SCOPEs
 ----
@@ -180,56 +181,13 @@ httpS://REGISTERed#error=ERROR&state=BLACK_BOX
 |====
 
 ==== Authorization Code Grant Flow
-==== Implicit Grant Flow
-==== Authorization Page
-==== Huami OAuth Error Code
 
-|====
-|Http Status|code|message
-
-|401
-|0
-|invalid token
-
-|400
-|-1001
-|Error parameter
-
-|400
-|-1002
-|Missing required parameter
-
-|500
-|-1003
-|Internal server error
-
-|400
-|-1004
-|Invalid parameter
-
-|404
-|-2001
-|Not found
-
-|400
-|-2002
-|Bad request
-
-|====
-
-=== Making Requests
-
-To make a request to the HuaMi Data API using OAuth 2.0, simply add an Authorization header to the HTTP request with the user's access token.
-
-*Example Request:*
-
-[source,http,options="wrap"]
+Authorization Code will be redirected for above "token=code" E.g.
 ----
-GET https://api-open.huami.com/users/-/profile
-Authorization: Bearer TAQABAAAAAJ95lT4WrRdWtG3hog/0QvXTnUpL3FFxKOLBgm4JjIKJbSozXYxtltsQzBz0Z9PXDiIKBUOLMfjWX5Je6tGEdXLeaYeCEVS0dVYMWG+p+Y7avcVe0SWY4jITNGfuq/tlNLK9cACSkIW/L6Mnb9YNp4CzQDo7dU9WrxK87aOJ7gAlE4leZKeCM3+xLY3zRs3BGZEwrsCmEMqPr14rrD2KHny6aD2UvGQfXdVGVExe8jRbMLw2L2KdRWrxEW7vZRzXdw==
+httpS://REGISTERed?code=AUTHORIZATION&state=BLACK_BOX&region=us-west-2
 ----
 
-=== Access Token Request
+===== Access Token Request
 
 *Request structure*
 
@@ -311,6 +269,60 @@ Content-Length: 617
 $ curl 'https://account.huami.com/oauth2/access_token' -i -X POST -H 'Accept: application/json' -H 'Content-Type: application/x-www-form-urlencoded' -d 'client_id=clientId&client_secret=clientSecret&grant_type=refresh_token&redirect_uri=http%3A%2F%2Fwww.baidu.com&code=code'
 ----
 
+==== Implicit Grant Flow
+
+Access/Refresh Token(s) will be redirected for above "token=access" and/or "token=refresh" E.g. (see above for # or ? appending)
+[source,http,options="wrap"]
+----
+httpS://REGISTERed#access=ACCESS_TOKENifREQUESTed&expiration=SECONDsSINCE1970ACCESS_TOKEN&refresh=REFRESH_TOKENifREQUESTed&state=BLACK_BOX&region=us-west-2
+----
+
+=== Making Requests
+
+To make a request to the HuaMi Data API using OAuth 2.0, simply add an Authorization header to the HTTP request with the user's access token.
+
+*Example Request:*
+
+[source,http,options="wrap"]
+----
+GET https://api-open.huami.com/users/-/profile
+Authorization: Bearer TAQABAAAAAJ95lT4WrRdWtG3hog/0QvXTnUpL3FFxKOLBgm4JjIKJbSozXYxtltsQzBz0Z9PXDiIKBUOLMfjWX5Je6tGEdXLeaYeCEVS0dVYMWG+p+Y7avcVe0SWY4jITNGfuq/tlNLK9cACSkIW/L6Mnb9YNp4CzQDo7dU9WrxK87aOJ7gAlE4leZKeCM3+xLY3zRs3BGZEwrsCmEMqPr14rrD2KHny6aD2UvGQfXdVGVExe8jRbMLw2L2KdRWrxEW7vZRzXdw==
+----
+
+==== Huami OAuth Error Code
+
+|====
+|Http Status|code|message
+
+|401
+|0
+|invalid token
+
+|400
+|-1001
+|Error parameter
+
+|400
+|-1002
+|Missing required parameter
+
+|500
+|-1003
+|Internal server error
+
+|400
+|-1004
+|Invalid parameter
+
+|404
+|-2001
+|Not found
+
+|400
+|-2002
+|Bad request
+
+|====
 === Refreshing Tokens
 
 *Request structure*
