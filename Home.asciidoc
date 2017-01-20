@@ -87,7 +87,82 @@ Huami provides SDK for native mobile apps. Ends users does not need to type in t
 
 NOTE: For now, only Android Amazfit app supports SDK. Mifit App and iOS Amazfit app are not supported yet.
 
-=== Obtaining User Consent and Tokens (API for Web Site)
+=== Obtaining User Consent and Tokens (Web Site)
+
+Please redirect users to
+----
+httpS://user.HuaMi.com/Oauth/index.html#/?login_hint=USER&client_id=3rdPARTY&state=BLACK_BOX&redirect_uri=1REGISTERed&token=TOKENs&scope=SCOPEs
+----
+HTTP protocol should be strictly followed, including proper encoding of all the parameters:
+|====
+|parameter|description
+
+|USER
+|Optional hint for Oauth providers such as Google/FaceBook/HuaMi to prompt for whose password if not logged in before or which to proceed if multiple accounts logged in before
+
+|3rdPARTY
+|Application id after registered @ HuaMi
+
+|BLACK_BOX
+|Anything you want to receive back from redirection
+
+|1REGISTERed
+|1 of the redirection URLs registered @ HuaMi
+
+|token=TOKENs
+|Can be "token=code" for Authorization Code to be exchanged for Access/Refresh Token(s) later.
+
+ Can be "token=access" for Access Token.
+
+ Can be "token=refresh" for Refresh Token.
+
+ Can be "token=access&token=refresh" for both Access/Refresh Tokens.
+
+|scope=SCOPEs
+|Can be multiple "scope=SCOPE"s.
+Each SCOPE syntax is DATAmonths+PROPERTY+PROPERTY@DEVICE@DEVICE,D9~17,D10~18
+|====
+
+|====
+|SCOPE portion|description
+
+|DATA
+|Mandatary, profile/HourlySteps/DailySteps/HourlySleep/DailySleep/motion/HeartRate so far
+
+|months
+|Optional, e.g. "6" months, All History will be authorized if none specified
+
+|PROPERTY
+|Optional, can be multiple, for protected user data not to be authorized by default, e.g. "profile" property "weight" isn't included by default, 3rd party can ask for "weight" explicitly by specifying "scope=profile+weight"
+
+|DEVICE
+|Optional, can be multiple, data @ all devices will be authorized if none specified. equator/MoonBeam/arc/pace so far
+
+|D9~18
+|Optional, can be multiple, data @ all dates/times will be authorized if none specified.
+D for day, such as
+
+lower case 's' for Sunday
+
+'M' for Monday
+
+'T' for Tuesday
+
+'W' for Wednesday
+
+'t' for Thursday
+
+'F' for Friday
+
+upper case 'S' for Saturday
+
+Time range is optional, data @ whole day will be authorized if none specified. E.g. 10~18 for 10am through 6pm, default starting time is 0 if unspecified & default ending time is 24 if unspecified
+|====
+
+User denying or failed authorization will also be redirected E.g. (see above for # or ? appending) 
+----
+httpS://REGISTERed#error=ERROR&state=BLACK_BOX
+----
 
 ==== Authorization Code Grant Flow
 ==== Implicit Grant Flow
