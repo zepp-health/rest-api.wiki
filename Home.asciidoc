@@ -517,3 +517,4 @@ Your service decodes the signature in the opposite way as Huami did, then verifi
 Once you have completed your service code and deployed it on production environment, see <<2. App Registration>> to register the URI. You are all set.
 
 == 6. Help
+If you encounter any issue, please try to search historical https://github.com/huamitech/rest-api/issues[issue list] first. If there is no similar issue or question, feel free to create an new one, and we will respond to all open issues in time.
