@@ -33,30 +33,34 @@ Typically you need to provide information about an application such as:
 
 . Application name
 . Logo (CDN) URLs for the application
-
- Logo should contain name, and there should be 1 logo per language, such as English, Chinese, Japanese, Korean, and so on.
- URLs should all be httpS. E.g.
++
+Logo should contain name, and there should be one logo per language, such as English, Chinese, Japanese, Korean, and so on. Once registered, width/height ratio shouldn't be changed without coordination with HuaMi. URLs should all be httpS. E.g.
++
+[source,http,options="wrap"]
+----
  httpS://CDN/en.SVG
  httpS://CDN/zh.SVG
- Once registered, width/height ratio shouldn't be changed w/O coordination w/ HuaMi.
-
+----
 . (CDN) URLs for users to obtain details of the application during authorization & admin
-
- There should be 1 URL per language, such as English, Chinese, Japanese, Korean, and so on. E.g.
- HTTPs://CDN/en.HTML
- HTTPs://CDN/zh.HTML
-
++
+There should be one URL per language, such as English, Chinese, Japanese, Korean, and so on. E.g.
++
+[source,http,options="wrap"]
+----
+ httpS://CDN/en.HTML
+ httpS://CDN/zh.HTML
+----
 . A short description of the application
 . A link to the application’s privacy policy
 . A list of redirect URIs
 
 === Redirect URIs
 
-Redirect URIs are a critical part of the OAuth flow. After a user successfully authorizes an application, the authorization server will redirect the user back to the application with either an authorization code or access token in the URL. Because the redirect URI will contain sensitive information, it is critical that the service doesn’t redirect the user to arbitrary locations
+Redirect URIs are a critical part of the OAuth flow. After a user successfully authorizes an application, the authorization server will redirect the user back to the application with either an authorization code or an access token in the URL. Because the redirect URI will contain sensitive information, it is critical that the service doesn’t redirect the user to arbitrary locations.
 
 For users' privacy, URIs should all be httpS.
 
-Unless ending w/ unencoded # or ?, # or ? will be appended. If URI contains unencoded #, ? will be appended unless ending w/ # or ?. Otherwise # will be appended unless ending w/ # or ?.
+Unless ending with unencoded # or ?, # or ? will be appended. If URI contains unencoded #, ? will be appended unless ending with # or ?. Otherwise # will be appended unless ending with # or ?.
 
 === Scopes
 
@@ -82,80 +86,81 @@ Unless ending w/ unencoded # or ?, # or ? will be appended. If URI contains unen
 
 == 3. Authentication
 
+http://tools.ietf.org/html/rfc6749[OAuth 2.0] is supported for user authorization and API authentication. As the OAuth 2.0 framework defines, your application need to obtain an _Access Token_ when a Huami user authorizes your app to access their data. The _Access Token_ should always be included in every HTTP request to Huami Web API. A _Refresh Token_ should be preferrably obtained in the same time. For security season, _Access Token_ has a short lifetime, and _Refresh Token_ is designed to renew _Access Tokens_.
+
 === Obtaining User Consent and Tokens (SDK for Native Mobile App)
-Huami provides SDK for native mobile apps. Ends users does not need to type in their user name and password again, but to simply clicks _agree_ button to grant consent. The SDK launches Huami Mifit app or Huami Amazfit app, which users usually have already installed and signed in to view their activity data on a daily basis.
+Huami provides SDK for native mobile apps. Ens users do not need to enter their user name and password again, but simply to clicks _agree_ button to grant consent. The SDK launches Huami Mifit app or Huami Amazfit app, which users usually have already installed and signed in to view their activity data on a daily basis.
 
 NOTE: For now, only Android Amazfit app supports SDK. Mifit App and iOS Amazfit app are not supported yet.
 
 === Obtaining User Consent and Tokens (Web Site)
 
-Please redirect users to
+If you are building a web site, please redirect users to the URI below. Be reminded of replacing those sample parameter values properly.
 [source,http,options="wrap"]
 ----
-httpS://user.HuaMi.com/Oauth/index.html#/?login_hint=USER&client_id=3rdPARTY&state=BLACK_BOX&redirect_uri=1REGISTERed&token=TOKENs&scope=SCOPEs
+httpS://user.HuaMi.com/Oauth/index.html#/?login_hint=USER&client_id=3rdPARTY&state=BLACK_BOX&redirect_uri=REGISTERed&token=TOKENs&scope=SCOPEs
 ----
 HTTP protocol should be strictly followed, including proper encoding of all the parameters:
+[cols=",a"]
 |====
 |parameter|description
 
-|USER
-|Optional hint for Oauth providers such as Google/FaceBook/HuaMi to prompt for whose password if not logged in before or which to proceed if multiple accounts logged in before
+|login_hint
+|Optional hint for Oauth providers such as Wechat/FaceBook/HuaMi to prompt for whose password if not logged on before or which to proceed if multiple accounts logged on before
 
-|3rdPARTY
+|client_id
 |Application id after registered @ HuaMi
 
-|BLACK_BOX
+|state
 |Anything you want to receive back from redirection
 
-|1REGISTERed
-|1 of the redirection URLs registered @ HuaMi
+|redirect_uri
+|one of the redirection URLs registered @ HuaMi
 
-|token=TOKENs
-|Can be "token=code" for Authorization Code to be exchanged for Access/Refresh Token(s) later.
+|token
+|The type(s) of token to be returned once a user authorizes the consent.
 
- Can be "token=access" for Access Token.
+* Can be "token=code" for Authorization Code to be exchanged for Access/Refresh Token(s) later.
+* Can be "token=access" for Access Token.
+* Can be "token=refresh" for Refresh Token.
+* Can be "token=access&token=refresh" for both Access/Refresh Tokens.
 
- Can be "token=refresh" for Refresh Token.
+|scope
+|Can be multiple "scope=SCOPE"s. Each SCOPE syntax looks like the sample below.
 
- Can be "token=access&token=refresh" for both Access/Refresh Tokens.
-
-|scope=SCOPEs
-|Can be multiple "scope=SCOPE"s.
-Each SCOPE syntax is DATAmonths+PROPERTY+PROPERTY@DEVICE@DEVICE,D9\~17,D10~18
+[source,url,options="wrap"]
+----
+DATAmonths+PROPERTY+PROPERTY@DEVICE@DEVICE,D9\~17,D10~18
+----
 |====
 
+[cols=",,a"]
 |====
-|SCOPE portion|description
+|SCOPE portion| Mandatory | description
 
-|DATA
-|Mandatary, profile/HourlySteps/DailySteps/HourlySleep/DailySleep/motion/HeartRate so far
+|DATA | Yes
+|profile/HourlySteps/DailySteps/HourlySleep/DailySleep/motion/HeartRate so far
 
-|months
-|Optional, e.g. "6" months, All History will be authorized if none specified
+|months | No
+|e.g. "6" months, All History will be authorized if none specified
 
-|PROPERTY
-|Optional, can be multiple, for protected user data not to be authorized by default, e.g. "profile" property "weight" isn't included by default, 3rd party can ask for "weight" explicitly by specifying "scope=profile+weight"
+|PROPERTY | No
+|can be multiple, for protected user data not to be authorized by default, e.g. "profile" property "weight" isn't included by default, 3rd party can ask for "weight" explicitly by specifying "scope=profile+weight"
 
-|DEVICE
-|Optional, can be multiple, data @ all devices will be authorized if none specified. equator/MoonBeam/arc/pace so far
+|DEVICE | No
+|can be multiple, data @ all devices will be authorized if none specified. equator/MoonBeam/arc/pace so far
 
-|D9~18
-|Optional, can be multiple, data @ all dates/times will be authorized if none specified.
+|D9~18 | No
+|can be multiple, data @ all dates/times will be authorized if none specified.
 D for day, such as
 
-lower case 's' for Sunday
-
-'M' for Monday
-
-'T' for Tuesday
-
-'W' for Wednesday
-
-'t' for Thursday
-
-'F' for Friday
-
-upper case 'S' for Saturday
+* lower case 's' for Sunday
+* 'M' for Monday
+* 'T' for Tuesday
+* 'W' for Wednesday
+* 't' for Thursday
+* 'F' for Friday
+* upper case 'S' for Saturday
 
 Time range is optional, data @ whole day will be authorized if none specified. E.g. 10~18 for 10am through 6pm, default starting time is 0 if unspecified & default ending time is 24 if unspecified
 |====
@@ -182,23 +187,26 @@ httpS://REGISTERed#error=ERROR&state=BLACK_BOX
 
 ==== Authorization Code Grant Flow
 
-Authorization Code will be redirected for above "token=code" E.g.
+Authorization Code Grant Flow is a preferred for security. Please see https://tools.ietf.org/html/rfc6749#section-4.1[RFC 6749]. Authorization Code will be redirected for above "token=code" E.g.
 ----
 httpS://REGISTERed?code=AUTHORIZATION&state=BLACK_BOX&region=us-west-2
 ----
 
-===== Access Token Request
+===== Exchanging an Authorization Code for an Access Token
+Once your service receives an _Authorization Code_, use it to exchange for access token.
+
+NOTE: Do not store your _client secret_ in your client appliction. Making the request from a backend server protects your client secret from being stolen.
 
 *Request structure*
 
-[source,http,options="nowrap"]
+[source,http,options="wrap"]
 ----
 POST /oauth2/access_token HTTP/1.1
 Accept: application/json
 Content-Type: application/x-www-form-urlencoded
 Host: account.huami.com
 
-client_id=clientId&client_secret=clientSecret&grant_type=refresh_token&redirect_uri=http%3A%2F%2Fwww.baidu.com&code=code
+client_id=clientId&client_secret=clientSecret&grant_type=authorization_code&redirect_uri=http%3A%2F%2Fwww.yourdomain.com&code=code
 ----
 
 *Request parameters*
@@ -208,11 +216,11 @@ client_id=clientId&client_secret=clientSecret&grant_type=refresh_token&redirect_
 
 |`client_id`
 |`Yes`
-|Application ID issued by HuaMi when registered application
+|Application ID issued by HuaMi when registering application
 
 |`client_secret`
 |`Yes`
-|Application Secret
+|Secret assigned to your application
 
 |`grant_type`
 |`Yes`
@@ -230,7 +238,7 @@ client_id=clientId&client_secret=clientSecret&grant_type=refresh_token&redirect_
 
 *Example response*
 
-[source,http,options="nowrap"]
+[source,http,options="wrap"]
 ----
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=UTF-8
@@ -270,6 +278,8 @@ $ curl 'https://account.huami.com/oauth2/access_token' -i -X POST -H 'Accept: ap
 ----
 
 ==== Implicit Grant Flow
+
+In the implicit flow, instead of issuing the client an authorization code, the client is issued an access token directly. However, this convenience should be weighed against the security implications of using implicit grants, such as being exposed to unauthorized parties (when the access token is transmitted in the URI fragment), or https://tools.ietf.org/html/rfc6749#section-10.16[misuse of access token to impersonate resource owner].
 
 Access/Refresh Token(s) will be redirected for above "token=access" and/or "token=refresh" E.g. (see above for # or ? appending)
 [source,http,options="wrap"]
