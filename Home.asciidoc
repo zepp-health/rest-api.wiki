@@ -599,9 +599,16 @@ $ curl 'https://api-open.huami.com/users/-/sleep?startDate=2016-08-05&endDate=20
 
 === Heartbeat
 
+NOTE: Web API for _Heartbeat_ is not available yet.
+
 === Motion in Minutes
 
+NOTE: Web API for _Motion in Minutes_ is not available yet.
+
 == 5. Subscriptions
+
+NOTE: Subscription notification is not available yet.
+
 Subscription notification is a near real-time solution to allow third-party applications to be notified when certain event happpens on Huami users. Your applications can listen and wait to receive the lastest user state-changed events, rather than constantly polling on user data.
 
 This is a complementary technology to calling Web API. The content in notifications may not have all information your application needs. In that case, you application must make appropriate Web API calls to retrieve the actual data, see <<4. Accessing Data>>. Also, for many reasons, notifications do *NOT guarantee* 100% delivery success rate. Your application design should accommodate that, e.g. retrieve user data, periodically or when your application being brought to foreground.
