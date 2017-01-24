@@ -58,7 +58,7 @@ There should be one URL per language, such as English, Chinese, Japanese, Korean
 
 Redirect URIs are a critical part of the OAuth flow. After a user successfully authorizes an application, the authorization server will redirect the user back to the application with either an authorization code or an access token in the URL. Because the redirect URI will contain sensitive information, it is critical that the service doesn’t redirect the user to arbitrary locations.
 
-For users' privacy, URIs should all be httpS.
+For users' privacy, non-app-protocol URIs should be httpS instead of http.
 
 Unless ending with unencoded # or ?, # or ? will be appended. If URI contains unencoded #, ? will be appended unless ending with # or ?. Otherwise # will be appended unless ending with # or ?.
 
