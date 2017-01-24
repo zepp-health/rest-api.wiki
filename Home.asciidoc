@@ -172,17 +172,23 @@ httpS://REGISTERed#error=ERROR&state=BLACK_BOX
 |====
 |ERROR|description
 
-|1
+|100
 |(authentication) failure @ Oauth provider
 
-|2
+|200
 |failure @ Account System
 
-|3
+|300
 |denied by user
 
-|4
+|400
 |failure @ Authorization System
+
+|401
+|unregistered client_id
+
+|402
+|unregistered redirection URL
 |====
 
 ==== Authorization Code Grant Flow
