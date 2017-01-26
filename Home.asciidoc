@@ -98,7 +98,7 @@ NOTE: For now, only Android Amazfit app supports SDK. Mifit App and iOS Amazfit 
 If you are building a web site, please redirect users to the URI below. Be reminded of replacing those sample parameter values properly.
 [source,http,options="wrap"]
 ----
-httpS://user.HuaMi.com/Oauth/index.html#/?login_hint=USER&client_id=3rdPARTY&state=BLACK_BOX&redirect_uri=REGISTERed&token=TOKENs&descriptions=SCOPEs
+httpS://user.HuaMi.com/Oauth/index.html#/?login_hint=USER&client_id=3rdPARTY&state=BLACK_BOX&redirect_uri=REGISTERed&token=TOKENs&scope=SCOPEs
 ----
 HTTP protocol should be strictly followed, including proper encoding of all the parameters:
 [cols=",a"]
@@ -125,8 +125,8 @@ HTTP protocol should be strictly followed, including proper encoding of all the 
 * Can be "token=refresh" for Refresh Token.
 * Can be "token=access&token=refresh" for both Access/Refresh Tokens.
 
-|descriptions
-|Can be multiple "descriptions=SCOPE"s. Each SCOPE syntax looks like the sample below.
+|scope
+|Can be multiple "scope=SCOPE"s. Each SCOPE syntax looks like the sample below.
 
 [source,url,options="wrap"]
 ----
@@ -145,7 +145,7 @@ DATAmonths+PROPERTY+PROPERTY@DEVICE@DEVICE,D9~17,D10~18
 |e.g. "6" months, All History will be authorized if none specified
 
 |PROPERTY | No
-|can be multiple, for protected user data not to be authorized by default, e.g. "profile" property "weight" isn't included by default, 3rd party can ask for "weight" explicitly by specifying "descriptions=profile+weight"
+|can be multiple, for protected user data not to be authorized by default, e.g. "profile" property "weight" isn't included by default, 3rd party can ask for "weight" explicitly by specifying "scope=profile+weight"
 
 |DEVICE | No
 |can be multiple, data @ all devices will be authorized if none specified. equator/MoonBeam/arc/pace so far
