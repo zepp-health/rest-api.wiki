@@ -34,7 +34,7 @@ Typically you need to provide information about an application such as:
 . Application name
 . Logo (CDN) URLs for the application
 +
-Logo should contain name, and there should be one logo per language, such as English, Chinese, Japanese, Korean, and so on. Once registered, width/height ratio shouldn't be changed without coordination with HuaMi. URLs should all be httpS. E.g.
+Logo should contain name, and there should be one logo per language, such as English, Chinese, Japanese, Korean, and so on. URLs should all be httpS. E.g.
 +
 [source,http,options="wrap"]
 ----
