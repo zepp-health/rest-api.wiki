@@ -426,11 +426,11 @@ $ curl 'https://account.huami.com/oauth2/refresh_token' -i -X POST -H 'Authoriza
 
 === Token Life Cycle
 
-. Access Token
+Access Token
 
 The default lifetime of accessToken is 30 days, if user revoke the authorization to 3rd party, the token will be out of work immediately. If developer has special requirement, contact the service provider to modify the token lifetime
 
-. Refresh Token*
+Refresh Token
 
 The default lifetime of refreshToken is 100 days.
 
