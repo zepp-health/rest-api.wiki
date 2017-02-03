@@ -522,6 +522,22 @@ Host: api-open.huami.com
 
 |===
 
+*Request parameters*
+
+|===
+|Parameter|Description
+
+|`startDate`
+|Start Date e.g.2016-08-01
+
+|`endDate`
+|End Date e.g.2016-08-05
+
+|`interval`
+|daily/hourly
+
+|===
+
 *Example response*
 
 [source,http,options="nowrap"]
@@ -571,6 +587,22 @@ Host: api-open.huami.com
 
 |`Authorization`
 |Auth credentials,The format should be assigned 'Bearer access_token'
+
+|===
+
+*Request parameters*
+
+|===
+|Parameter|Description
+
+|`startDate`
+|Start Date e.g.2016-08-01
+
+|`endDate`
+|End Date e.g.2016-08-05
+
+|`interval`
+|daily/hourly
 
 |===
 
