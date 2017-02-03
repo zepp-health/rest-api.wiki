@@ -641,7 +641,68 @@ NOTE: Web API for _Heartbeat_ is not available yet.
 
 === Motion in Minutes
 
-NOTE: Web API for _Motion in Minutes_ is not available yet.
+*Request structure*
+
+[source,http,options="nowrap"]
+----
+GET /users/-/motionInMinute?startDate=2016-08-05&endDate=2016-08-06&startDate=2016-08-05&endDate=2016-08-06 HTTP/1.1
+Authorization: Bearer TAQEBAAAAAC7iIWnqI4uE6UgCUiBRg887o9H48QS3IhW5b8c4aJQtyn2ED73TeJKxhWhxVg5+e5lM8Gv5il9FWbQjG5rDKCVnLZ2VGxqrcj6pcAXrLmOQeTePl9dF507jX3awUjQ9RIi7PQhD5MzOlvNIciBhy6hrxU2u5pLt0uTWTJC36blvkwAmdZXQwIpxz2cJPfgTKWGGM1v4IT8uWkYRMWnvYUWOXoPvubp7MRRdVPyngtcbq3aAYCMMmbHilZs8x/jALQ==
+Accept: application/json
+Content-Type: application/json
+Host: api-open.huami.com
+----
+
+*Request headers*
+
+|===
+|Name|Description
+
+|`Authorization`
+|Auth credentials,The format should be assigned 'Bearer access_token'
+
+|===
+
+*Request parameters*
+
+|===
+|Parameter|Description
+
+|`startDate`
+|Start Date e.g.2016-08-01
+
+|`endDate`
+|End Date e.g.2016-08-05
+
+|===
+
+*Example response*
+
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+Content-Length: 69
+
+{"items":[{"date":"2016-08-01","lastSyncTime":1484729399,"data":"AwAAAwAA"}]}
+----
+
+*Response fields*
+
+|===
+|Path|Type|Description
+
+|`items`
+|`Array`
+|User's activity/sleep motion data array in minutes
+
+|===
+
+*CURL request*
+
+[source,bash]
+----
+$ curl 'https://api-open.huami.com/users/-/motionInMinute?startDate=2016-08-05&endDate=2016-08-06?startDate=2016-08-05&endDate=2016-08-06' -i -H 'Authorization: Bearer TAQEBAAAAAC7iIWnqI4uE6UgCUiBRg887o9H48QS3IhW5b8c4aJQtyn2ED73TeJKxhWhxVg5+e5lM8Gv5il9FWbQjG5rDKCVnLZ2VGxqrcj6pcAXrLmOQeTePl9dF507jX3awUjQ9RIi7PQhD5MzOlvNIciBhy6hrxU2u5pLt0uTWTJC36blvkwAmdZXQwIpxz2cJPfgTKWGGM1v4IT8uWkYRMWnvYUWOXoPvubp7MRRdVPyngtcbq3aAYCMMmbHilZs8x/jALQ==' -H 'Accept: application/json' -H 'Content-Type: application/json'
+----
 
 == 5. Subscriptions
 
