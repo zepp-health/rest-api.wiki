@@ -89,7 +89,7 @@ Unless ending with unencoded # or ?, # or ? will be appended. If URI contains un
 http://tools.ietf.org/html/rfc6749[OAuth 2.0] is supported for user authorization and API authentication. As the OAuth 2.0 framework defines, your application need to obtain an _Access Token_ when a Huami user authorizes your app to access their data. The _Access Token_ should always be included in every HTTP request to Huami Web API. A _Refresh Token_ should be preferrably obtained in the same time. For security season, _Access Token_ has a short lifetime, and _Refresh Token_ is designed to renew _Access Tokens_.
 
 === Obtaining User Consent and Tokens (SDK for Native Mobile App)
-Huami provides SDK for native mobile apps. Ens users do not need to enter their user name and password again, but simply to clicks _agree_ button to grant consent. The SDK launches Huami Mifit app or Huami Amazfit app, which users usually have already installed and signed in to view their activity data on a daily basis.
+Huami provides SDK for native mobile apps. End users do not necessarily enter their user name and password again, but simply click _agree_ button to grant consent. The SDK launches Huami Mifit app or Huami Amazfit app, which users usually have already installed and signed in to view their activity data on a daily basis.
 
 NOTE: For now, only Android Amazfit app supports SDK. Mifit App and iOS Amazfit app are not supported yet.
 
