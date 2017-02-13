@@ -310,31 +310,31 @@ Authorization: Bearer TAQABAAAAAJ95lT4WrRdWtG3hog/0QvXTnUpL3FFxKOLBgm4JjIKJbSozX
 |====
 |Http Status|code|message
 
-|401
+|303
 |0
 |invalid token
 
-|400
+|303
 |-1001
 |Error parameter
 
-|400
+|303
 |-1002
 |Missing required parameter
 
-|500
+|303
 |-1003
 |Internal server error
 
-|400
+|303
 |-1004
 |Invalid parameter
 
-|404
+|303
 |-2001
 |Not found
 
-|400
+|303
 |-2002
 |Bad request
 
