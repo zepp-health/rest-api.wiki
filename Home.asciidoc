@@ -118,9 +118,8 @@ HTTP protocol should be strictly followed, including proper encoding of all the 
 |one of the redirection URLs registered @ HuaMi
 
 |token
-|The type(s) of token to be returned once a user authorizes the consent.
+|The type(s) of token to be returned upon user's approval.
 
-* Can be "token=code" for Authorization Code to be exchanged for Access/Refresh Token(s) later.
 * Can be "token=access" for Access Token.
 * Can be "token=refresh" for Refresh Token.
 * Can be "token=access&token=refresh" for both Access/Refresh Tokens.
