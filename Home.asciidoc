@@ -98,31 +98,25 @@ NOTE: For now, only Android Amazfit app supports SDK. Mifit App and iOS Amazfit 
 If you are building a web site, please redirect users to the URI below. Be reminded of replacing those sample parameter values properly.
 [source,http,options="wrap"]
 ----
-httpS://user.HuaMi.com/Oauth/index.html#/?login_hint=USER&client_id=3rdPARTY&state=BLACK_BOX&redirect_uri=REGISTERed&token=TOKENs&scope=SCOPEs
+httpS://user.HuaMi.com/Oauth/index.html#/?client_id=3rdPARTY&redirect_uri=REGISTERed&response_type=code&login_hint=USER&token=TOKENs&scope=SCOPEs&state=BLACK_BOX
 ----
 HTTP protocol should be strictly followed, including proper encoding of all the parameters:
 [cols=",a"]
 |====
 |parameter|description
 
-|login_hint
-|Optional hint for Oauth providers such as Wechat/FaceBook/HuaMi to prompt for whose password if not logged on before or which to proceed if multiple accounts logged on before
-
 |client_id
 |Application id after registered @ HuaMi
-
-|region
-|for user.HuaMi.com to customize page(s) such as "cn-north-1" not to show Google/FaceBook since unavailable in China
-
-* user-US.HuaMi.com default is "us-west-2"
-* user-cn.HuaMi.com default is "cn-north-1"
-* Chinese default is "cn-north-1", non-Chinese default is "us-west-2", except for user-...HuaMi.com
 
 |redirect_uri
 |one of the redirection URLs registered @ HuaMi
 
-|state
-|Anything you want to receive back from redirection
+|response_type
+|* "token"(default) to directly redirect token(s) specified by above "token" parameter(s).
+* "code" to redirect code by which to later exchange for token(s) specified by above "token" parameter(s).
+
+|login_hint
+|Optional hint for Oauth providers such as Wechat/FaceBook/HuaMi to prompt for whose password if not logged on before or which to proceed if multiple accounts logged on before
 
 |token
 |The type(s) of token to be returned upon user's approval.
@@ -131,9 +125,15 @@ HTTP protocol should be strictly followed, including proper encoding of all the 
 * Can be "token=refresh" for Refresh Token.
 * Can be "token=access&token=refresh" for both Access/Refresh Tokens.
 
-|response_type
-|* "token"(default) to directly redirect token(s) specified by above "token" parameter(s).
-* "code" to redirect code by which to later exchange for token(s) specified by above "token" parameter(s).
+|region
+|for user.HuaMi.com to customize page(s) such as "cn-north-1" not to show Google/FaceBook since unavailable in China
+
+* user-US.HuaMi.com default is "us-west-2"
+* user-cn.HuaMi.com default is "cn-north-1"
+* Chinese default is "cn-north-1", non-Chinese default is "us-west-2", except for user-...HuaMi.com
+
+|state
+|Anything you want to receive back from redirection
 
 |scope
 |Can be multiple "scope=SCOPE"s. Each SCOPE syntax looks like the sample below.
