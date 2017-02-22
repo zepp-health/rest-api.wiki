@@ -121,7 +121,7 @@ HTTP protocol should be strictly followed, including proper encoding of all the 
 |token
 |The type(s) of token to be returned upon user's approval.
 
-* Can be "token=access" for Access Token.
+* Can be "token=access"(default) for Access Token.
 * Can be "token=refresh" for Refresh Token.
 * Can be "token=access&token=refresh" for both Access/Refresh Tokens.
 
