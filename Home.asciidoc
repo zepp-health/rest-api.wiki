@@ -123,6 +123,7 @@ HTTP protocol should be strictly followed, including proper encoding of all the 
 |Optional hint for Oauth providers such as Wechat/FaceBook/HuaMi to prompt for whose password if not logged on before or which to proceed if multiple accounts logged on before
 
 |token
+| No
 |The type(s) of token to be returned upon user's approval.
 
 * Can be "token=access" for Access Token.
@@ -130,6 +131,7 @@ HTTP protocol should be strictly followed, including proper encoding of all the 
 * Can be "token=access&token=refresh" for both Access/Refresh Tokens.
 
 |region
+| No
 |for user.HuaMi.com to customize page(s) such as "cn-north-1" not to show Google/FaceBook since unavailable in China
 
 * user-US.HuaMi.com default is "us-west-2"
@@ -137,9 +139,11 @@ HTTP protocol should be strictly followed, including proper encoding of all the 
 * Chinese default is "cn-north-1", non-Chinese default is "us-west-2", except for user-...HuaMi.com
 
 |state
+| No
 |Anything you want to receive back from redirection
 
 |scope
+| No
 |Can be multiple "scope=SCOPE"s. Each SCOPE syntax looks like the sample below.
 
 [source,url,options="wrap"]
