@@ -103,39 +103,39 @@ httpS://user.HuaMi.com/Oauth/index.html#/?client_id=3rdPARTY&redirect_uri=REGIST
 HTTP protocol should be strictly followed, including proper encoding of all the parameters:
 [cols=",a"]
 |====
-|parameter|Mandatory|description
+|parameter|description
 
-|client_id| Yes
+|client_id
 |Application id after registered @ HuaMi
 
-|redirect_uri| Yes
+|redirect_uri
 |one of the redirection URLs registered @ HuaMi
 
-|response_type| Yes
+|response_type
 |* "token"(default) to directly redirect token(s) specified by above "token" parameter(s).
 * "code" to redirect code by which to later exchange for token(s) specified by above "token" parameter(s).
 
-|login_hint| No
+|login_hint
 |Optional hint for Oauth providers such as Wechat/FaceBook/HuaMi to prompt for whose password if not logged on before or which to proceed if multiple accounts logged on before
 
-|token| No
+|token
 |The type(s) of token to be returned upon user's approval.
 
 * Can be "token=access" for Access Token.
 * Can be "token=refresh" for Refresh Token.
 * Can be "token=access&token=refresh" for both Access/Refresh Tokens.
 
-|region| No
+|region
 |for user.HuaMi.com to customize page(s) such as "cn-north-1" not to show Google/FaceBook since unavailable in China
 
 * user-US.HuaMi.com default is "us-west-2"
 * user-cn.HuaMi.com default is "cn-north-1"
 * Chinese default is "cn-north-1", non-Chinese default is "us-west-2", except for user-...HuaMi.com
 
-|state| No
+|state
 |Anything you want to receive back from redirection
 
-|scope| No
+|scope
 |Can be multiple "scope=SCOPE"s. Each SCOPE syntax looks like the sample below.
 
 [source,url,options="wrap"]
