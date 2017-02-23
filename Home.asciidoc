@@ -101,24 +101,29 @@ If you are building a web site, please redirect users to the URI below. Be remin
 httpS://user.HuaMi.com/Oauth/index.html#/?client_id=3rdPARTY&redirect_uri=REGISTERed&response_type=code&login_hint=USER&token=TOKENs&scope=SCOPEs&state=BLACK_BOX
 ----
 HTTP protocol should be strictly followed, including proper encoding of all the parameters:
-[cols=",a"]
+[cols=",,a"]
 |====
-|parameter|description
+|parameter|mandatory|description
 
 |client_id
+|Yes
 |Application id after registered @ HuaMi
 
 |redirect_uri
+|Yes unless only 1 redirection URL registered @ HuaMi
 |one of the redirection URLs registered @ HuaMi
 
 |response_type
-|* "token"(default) to directly redirect token(s) specified by above "token" parameter(s).
-* "code" to redirect code by which to later exchange for token(s) specified by above "token" parameter(s).
+|No
+|* "token" to directly redirect token(s) specified by above "token" parameter(s).
+* "code"(default) to redirect code by which to later exchange for token(s) specified by above "token" parameter(s).
 
 |login_hint
-|Optional hint for Oauth providers such as Wechat/FaceBook/HuaMi to prompt for whose password if not logged on before or which to proceed if multiple accounts logged on before
+|No
+|Optional hint for Oauth providers such as Google/HuaMi to prompt for whose password if not logged on before or which to proceed if multiple accounts logged on before
 
 |token
+|No
 |The type(s) of token to be returned upon user's approval.
 
 * Can be "token=access"(default) for Access Token.
@@ -126,6 +131,7 @@ HTTP protocol should be strictly followed, including proper encoding of all the 
 * Can be "token=access&token=refresh" for both Access/Refresh Tokens.
 
 |region
+|No
 |for user.HuaMi.com to customize page(s) such as "cn-north-1" not to show Google/FaceBook since unavailable in China
 
 * user-US.HuaMi.com default is "us-west-2"
@@ -133,34 +139,45 @@ HTTP protocol should be strictly followed, including proper encoding of all the 
 * Chinese default is "cn-north-1", non-Chinese default is "us-west-2", except for user-...HuaMi.com
 
 |state
+|No
 |Anything you want to receive back from redirection
 
 |scope
+|Yes
 |Can be multiple "scope=SCOPE"s. Each SCOPE syntax looks like the sample below.
 
 [source,url,options="wrap"]
 ----
-DATAmonths+PROPERTY+PROPERTY@DEVICE@DEVICE,D9~17,D10~18
+DATAintervalMONTHs+PROPERTY+PROPERTY@DEVICE@DEVICE,D9~17,D10~18
 ----
 |====
 
 [cols=",,a"]
 |====
-|SCOPE portion| Mandatory | description
+|SCOPE portion| mandatory | description
 
-|DATA | Yes
-|profile/HourlySteps/DailySteps/HourlySleep/DailySleep/motion/HeartRate so far
+|DATA
+| Yes
+|profile/activity/sleep/motion/HeartRate so far
 
-|months | No
+|interval
+| No
+|both "_daily" & "_hourly" activity/sleep so far unless specified individually
+
+|MONTHs
+| No
 |e.g. "6" months, All History will be authorized if none specified
 
-|PROPERTY | No
+|PROPERTY
+| No
 |can be multiple, for protected user data not to be authorized by default, e.g. "profile" property "weight" isn't included by default, 3rd party can ask for "weight" explicitly by specifying "scope=profile+weight"
 
-|DEVICE | No
+|DEVICE
+| No
 |can be multiple, data @ all devices will be authorized if none specified. equator/MoonBeam/arc/pace so far
 
-|D9~18 | No
+|D9~18
+| No
 |can be multiple, data @ all dates/times will be authorized if none specified.
 D for day, such as
 
