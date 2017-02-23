@@ -421,7 +421,7 @@ The default lifetime of accessToken is 30 days, if user revoke the authorization
 
 *Refresh Token*
 
-The default lifetime of refreshToken is 100 days.
+The default lifetime of refreshToken is 10 years.
 
 == 4. Accessing Data
 
