@@ -182,7 +182,7 @@ httpS://REGISTERed#error=ERROR&state=BLACK_BOX
 
 ==== Authorization Code Grant Flow
 
-Authorization Code Grant Flow is a preferred for security. Please see https://tools.ietf.org/html/rfc6749#section-4.1[RFC 6749]. Authorization Code will be redirected for above "token=code" E.g.
+Authorization Code Grant Flow is a preferred for security. Please see https://tools.ietf.org/html/rfc6749#section-4.1[RFC 6749]. Authorization Code will be redirected for above "response_type=code" E.g.
 ----
 httpS://REGISTERed?code=AUTHORIZATION&state=BLACK_BOX&region=us-west-2
 ----
