@@ -111,7 +111,7 @@ HTTP protocol should be strictly followed, including proper encoding of all the 
 
 |redirect_uri
 |Yes
-|redirect_rui
+|A list of redirect URL registered @HuaMi
 
 |response_type
 |No
