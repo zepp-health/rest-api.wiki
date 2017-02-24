@@ -295,7 +295,7 @@ In the implicit flow, instead of issuing the client an authorization code, the c
 Access/Refresh Token(s) will be redirected for above "token=access" and/or "token=refresh" E.g. (see above for # or ? appending)
 [source,http,options="wrap"]
 ----
-httpS://REGISTERed#access=ACCESS_TOKENifREQUESTed&expiration=SECONDsSINCE1970ACCESS_TOKEN&refresh=REFRESH_TOKENifREQUESTed&state=BLACK_BOX
+httpS://REGISTERed#access_token=ACCESS_TOKEN&expires_in=SECONDsSINCE1970&state=BLACK_BOX
 ----
 
 === Making Requests
