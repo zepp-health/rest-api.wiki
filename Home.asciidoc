@@ -157,7 +157,7 @@ DATAintervalMONTHs+PROPERTY+PROPERTY@DEVICE@DEVICE,D9~17,D10~18
 
 |DATA
 | Yes
-|profile/activity/sleep/motion/HeartRate so far
+|profile/activity/sleep/motion/heartrate so far
 
 |interval
 | No
