@@ -98,7 +98,7 @@ NOTE: For now, only Android Amazfit app supports SDK. Mifit App and iOS Amazfit 
 If you are building a web site, please redirect users to the URI below. Be reminded of replacing those sample parameter values properly.
 [source,http,options="wrap"]
 ----
-httpS://user.HuaMi.com/Oauth/index.html#/?client_id=3rdPARTY&redirect_uri=REGISTERed&response_type=code&scope=SCOPEs&state=BLACK_BOX
+httpS://user.HuaMi.com/oauth/index.html#/?client_id=3rdPARTY&redirect_uri=REGISTERed&response_type=code&scope=SCOPEs&state=BLACK_BOX
 ----
 HTTP protocol should be strictly followed, including proper encoding of all the parameters:
 [cols=",,a"]
