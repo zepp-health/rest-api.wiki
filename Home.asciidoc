@@ -110,8 +110,7 @@ HTTP protocol should be strictly followed, including proper encoding of all the 
 |Application id after registered @ HuaMi
 
 |redirect_uri
-|Yes unless only 1 redirection URL registered @ HuaMi
-|one of the redirection URLs registered @ HuaMi
+|Yes
 
 |response_type
 |No
