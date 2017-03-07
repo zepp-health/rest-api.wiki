@@ -170,7 +170,7 @@ DATAintervalMONTHs+PROPERTY+PROPERTY@DEVICE@DEVICE,D9~17,D10~18
 
 |PROPERTY
 | No
-|can be multiple, for protected user data not to be authorized by default, e.g. "profile" property "weight" isn't included by default, 3rd party can ask for "weight" explicitly by specifying "scope=profile+weight"
+|can be multiple, for protected user data not to be authorized by default, e.g. "profile" property "weight" isn't included by default, 3rd party can ask for "weight" explicitly by specifying "scope=profile+weight" (after encoding ' ' to '+')
 
 |DEVICE
 | No
