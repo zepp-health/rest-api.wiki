@@ -519,7 +519,8 @@ $ curl 'https://api-open.huami.com/users/-/profile' -i -H 'Authorization: Bearer
 
 [source,http,options="nowrap"]
 ----
-GET /users/-/activities?startDate=2016-08-05&endDate=2016-08-06&interval=daily&startDate=2016-08-05&endDate=2016-08-06&interval=daily HTTP/1.1
+GET /users/-/activities?startDate=2016-08-05&endDate=2016-08-06&interval=daily
+HTTP/1.1
 Authorization: Bearer TAQEBAAAAAC7iIWnqI4uE6UgCUiBRg887o9H48QS3IhW5b8c4aJQtyn2ED73TeJKxhWhxVg5+e5lM8Gv5il9FWbQjG5rDKCVnLZ2VGxqrcj6pcAXrLmOQeTePl9dF507jX3awUjQ9RIi7PQhD5MzOlvNIciBhy6hrxU2u5pLt0uTWTJC36blvkwAmdZXQwIpxz2cJPfgTKWGGM1v4IT8uWkYRMWnvYUWOXoPvubp7MRRdVPyngtcbq3aAYCMMmbHilZs8x/jALQ==
 Accept: application/json
 Content-Type: application/json
@@ -578,7 +579,7 @@ Content-Length: 112
 
 [source,bash]
 ----
-$ curl 'https://api-open.huami.com/users/-/activities?startDate=2016-08-05&endDate=2016-08-06&interval=daily?startDate=2016-08-05&endDate=2016-08-06&interval=daily' -i -H 'Authorization: Bearer TAQEBAAAAAC7iIWnqI4uE6UgCUiBRg887o9H48QS3IhW5b8c4aJQtyn2ED73TeJKxhWhxVg5+e5lM8Gv5il9FWbQjG5rDKCVnLZ2VGxqrcj6pcAXrLmOQeTePl9dF507jX3awUjQ9RIi7PQhD5MzOlvNIciBhy6hrxU2u5pLt0uTWTJC36blvkwAmdZXQwIpxz2cJPfgTKWGGM1v4IT8uWkYRMWnvYUWOXoPvubp7MRRdVPyngtcbq3aAYCMMmbHilZs8x/jALQ==' -H 'Accept: application/json' -H 'Content-Type: application/json'
+$ curl 'https://api-open.huami.com/users/-/activities?startDate=2016-08-05&endDate=2016-08-06&interval=daily' -i -H 'Authorization: Bearer TAQEBAAAAAC7iIWnqI4uE6UgCUiBRg887o9H48QS3IhW5b8c4aJQtyn2ED73TeJKxhWhxVg5+e5lM8Gv5il9FWbQjG5rDKCVnLZ2VGxqrcj6pcAXrLmOQeTePl9dF507jX3awUjQ9RIi7PQhD5MzOlvNIciBhy6hrxU2u5pLt0uTWTJC36blvkwAmdZXQwIpxz2cJPfgTKWGGM1v4IT8uWkYRMWnvYUWOXoPvubp7MRRdVPyngtcbq3aAYCMMmbHilZs8x/jALQ==' -H 'Accept: application/json' -H 'Content-Type: application/json'
 ----
 
 === Sleep
@@ -587,7 +588,7 @@ $ curl 'https://api-open.huami.com/users/-/activities?startDate=2016-08-05&endDa
 
 [source,http,options="nowrap"]
 ----
-GET /users/-/sleep?startDate=2016-08-05&endDate=2016-08-06&interval=daily&startDate=2016-08-05&endDate=2016-08-06&interval=daily HTTP/1.1
+GET /users/-/sleep?startDate=2016-08-05&endDate=2016-08-06&interval=daily HTTP/1.1
 Authorization: Bearer TAQEBAAAAAC7iIWnqI4uE6UgCUiBRg887o9H48QS3IhW5b8c4aJQtyn2ED73TeJKxhWhxVg5+e5lM8Gv5il9FWbQjG5rDKCVnLZ2VGxqrcj6pcAXrLmOQeTePl9dF507jX3awUjQ9RIi7PQhD5MzOlvNIciBhy6hrxU2u5pLt0uTWTJC36blvkwAmdZXQwIpxz2cJPfgTKWGGM1v4IT8uWkYRMWnvYUWOXoPvubp7MRRdVPyngtcbq3aAYCMMmbHilZs8x/jALQ==
 Accept: application/json
 Content-Type: application/json
@@ -646,7 +647,7 @@ Content-Length: 145
 
 [source,bash]
 ----
-$ curl 'https://api-open.huami.com/users/-/sleep?startDate=2016-08-05&endDate=2016-08-06&interval=daily?startDate=2016-08-05&endDate=2016-08-06&interval=daily' -i -H 'Authorization: Bearer TAQEBAAAAAC7iIWnqI4uE6UgCUiBRg887o9H48QS3IhW5b8c4aJQtyn2ED73TeJKxhWhxVg5+e5lM8Gv5il9FWbQjG5rDKCVnLZ2VGxqrcj6pcAXrLmOQeTePl9dF507jX3awUjQ9RIi7PQhD5MzOlvNIciBhy6hrxU2u5pLt0uTWTJC36blvkwAmdZXQwIpxz2cJPfgTKWGGM1v4IT8uWkYRMWnvYUWOXoPvubp7MRRdVPyngtcbq3aAYCMMmbHilZs8x/jALQ==' -H 'Accept: application/json' -H 'Content-Type: application/json'
+$ curl 'https://api-open.huami.com/users/-/sleep?startDate=2016-08-05&endDate=2016-08-06&interval=daily' -i -H 'Authorization: Bearer TAQEBAAAAAC7iIWnqI4uE6UgCUiBRg887o9H48QS3IhW5b8c4aJQtyn2ED73TeJKxhWhxVg5+e5lM8Gv5il9FWbQjG5rDKCVnLZ2VGxqrcj6pcAXrLmOQeTePl9dF507jX3awUjQ9RIi7PQhD5MzOlvNIciBhy6hrxU2u5pLt0uTWTJC36blvkwAmdZXQwIpxz2cJPfgTKWGGM1v4IT8uWkYRMWnvYUWOXoPvubp7MRRdVPyngtcbq3aAYCMMmbHilZs8x/jALQ==' -H 'Accept: application/json' -H 'Content-Type: application/json'
 ----
 
 === Heartrate
@@ -655,7 +656,7 @@ $ curl 'https://api-open.huami.com/users/-/sleep?startDate=2016-08-05&endDate=20
 
 [source,http,options="nowrap"]
 ----
-GET /users/-/heartrates?startDate=2016-08-05&endDate=2016-08-06&startDate=2016-08-05&endDate=2016-08-06 HTTP/1.1
+GET /users/-/heartrates?startDate=2016-08-05&endDate=2016-08-06 HTTP/1.1
 Authorization: Bearer TAQEBAAAAAC7iIWnqI4uE6UgCUiBRg887o9H48QS3IhW5b8c4aJQtyn2ED73TeJKxhWhxVg5+e5lM8Gv5il9FWbQjG5rDKCVnLZ2VGxqrcj6pcAXrLmOQeTePl9dF507jX3awUjQ9RIi7PQhD5MzOlvNIciBhy6hrxU2u5pLt0uTWTJC36blvkwAmdZXQwIpxz2cJPfgTKWGGM1v4IT8uWkYRMWnvYUWOXoPvubp7MRRdVPyngtcbq3aAYCMMmbHilZs8x/jALQ==
 Accept: application/json
 Content-Type: application/json
@@ -711,7 +712,7 @@ Content-Length: 69
 
 [source,bash]
 ----
-$ curl 'https://api-open.huami.com/users/-/heartrates?startDate=2016-08-05&endDate=2016-08-06?startDate=2016-08-05&endDate=2016-08-06' -i -H 'Authorization: Bearer TAQEBAAAAAC7iIWnqI4uE6UgCUiBRg887o9H48QS3IhW5b8c4aJQtyn2ED73TeJKxhWhxVg5+e5lM8Gv5il9FWbQjG5rDKCVnLZ2VGxqrcj6pcAXrLmOQeTePl9dF507jX3awUjQ9RIi7PQhD5MzOlvNIciBhy6hrxU2u5pLt0uTWTJC36blvkwAmdZXQwIpxz2cJPfgTKWGGM1v4IT8uWkYRMWnvYUWOXoPvubp7MRRdVPyngtcbq3aAYCMMmbHilZs8x/jALQ==' -H 'Accept: application/json' -H 'Content-Type: application/json'
+$ curl 'https://api-open.huami.com/users/-/heartrates?startDate=2016-08-05&endDate=2016-08-06' -i -H 'Authorization: Bearer TAQEBAAAAAC7iIWnqI4uE6UgCUiBRg887o9H48QS3IhW5b8c4aJQtyn2ED73TeJKxhWhxVg5+e5lM8Gv5il9FWbQjG5rDKCVnLZ2VGxqrcj6pcAXrLmOQeTePl9dF507jX3awUjQ9RIi7PQhD5MzOlvNIciBhy6hrxU2u5pLt0uTWTJC36blvkwAmdZXQwIpxz2cJPfgTKWGGM1v4IT8uWkYRMWnvYUWOXoPvubp7MRRdVPyngtcbq3aAYCMMmbHilZs8x/jALQ==' -H 'Accept: application/json' -H 'Content-Type: application/json'
 ----
 
 === Motion in Minutes
@@ -720,7 +721,8 @@ $ curl 'https://api-open.huami.com/users/-/heartrates?startDate=2016-08-05&endDa
 
 [source,http,options="nowrap"]
 ----
-GET /users/-/motionInMinute?startDate=2016-08-05&endDate=2016-08-06&startDate=2016-08-05&endDate=2016-08-06 HTTP/1.1
+GET /users/-/motionInMinute?startDate=2016-08-05&endDate=2016-08-06
+HTTP/1.1
 Authorization: Bearer TAQEBAAAAAC7iIWnqI4uE6UgCUiBRg887o9H48QS3IhW5b8c4aJQtyn2ED73TeJKxhWhxVg5+e5lM8Gv5il9FWbQjG5rDKCVnLZ2VGxqrcj6pcAXrLmOQeTePl9dF507jX3awUjQ9RIi7PQhD5MzOlvNIciBhy6hrxU2u5pLt0uTWTJC36blvkwAmdZXQwIpxz2cJPfgTKWGGM1v4IT8uWkYRMWnvYUWOXoPvubp7MRRdVPyngtcbq3aAYCMMmbHilZs8x/jALQ==
 Accept: application/json
 Content-Type: application/json
@@ -776,7 +778,7 @@ Content-Length: 69
 
 [source,bash]
 ----
-$ curl 'https://api-open.huami.com/users/-/motionInMinute?startDate=2016-08-05&endDate=2016-08-06?startDate=2016-08-05&endDate=2016-08-06' -i -H 'Authorization: Bearer TAQEBAAAAAC7iIWnqI4uE6UgCUiBRg887o9H48QS3IhW5b8c4aJQtyn2ED73TeJKxhWhxVg5+e5lM8Gv5il9FWbQjG5rDKCVnLZ2VGxqrcj6pcAXrLmOQeTePl9dF507jX3awUjQ9RIi7PQhD5MzOlvNIciBhy6hrxU2u5pLt0uTWTJC36blvkwAmdZXQwIpxz2cJPfgTKWGGM1v4IT8uWkYRMWnvYUWOXoPvubp7MRRdVPyngtcbq3aAYCMMmbHilZs8x/jALQ==' -H 'Accept: application/json' -H 'Content-Type: application/json'
+$ curl 'https://api-open.huami.com/users/-/motionInMinute?startDate=2016-08-05&endDate=2016-08-06' -i -H 'Authorization: Bearer TAQEBAAAAAC7iIWnqI4uE6UgCUiBRg887o9H48QS3IhW5b8c4aJQtyn2ED73TeJKxhWhxVg5+e5lM8Gv5il9FWbQjG5rDKCVnLZ2VGxqrcj6pcAXrLmOQeTePl9dF507jX3awUjQ9RIi7PQhD5MzOlvNIciBhy6hrxU2u5pLt0uTWTJC36blvkwAmdZXQwIpxz2cJPfgTKWGGM1v4IT8uWkYRMWnvYUWOXoPvubp7MRRdVPyngtcbq3aAYCMMmbHilZs8x/jALQ==' -H 'Accept: application/json' -H 'Content-Type: application/json'
 ----
 
 == 5. Subscriptions
