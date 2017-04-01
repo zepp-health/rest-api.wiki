@@ -196,6 +196,59 @@ D for day, such as
 Time range is optional, data @ whole day will be authorized if none specified. E.g. 10~18 for 10am through 6pm, default starting time is 0 if unspecified & default ending time is 24 if unspecified
 |====
 
+[cols=",a"]
+|====
+|data | properties
+
+|profile
+|
+* id
+* gender
+* height
+* weight
+* nickname
+* avatar
+
+|activity_daily
+|
+* sync
+* steps
+* distance
+* calories
+
+|activity_hourly
+|
+* sync
+* steps
+
+|sleep_daily
+|
+* start
+* stop
+* deep
+* shallow
+* awake
+* sync
+
+|sleep_hourly
+|
+* start
+* stop
+* sync
+* mode
+
+|motion
+|
+* activeness
+* mode
+* steps
+
+|heartrate
+|
+* pulse
+* sync
+|====
+
 User denying or failed authorization will also be redirected E.g. (see above for # or ? appending) 
 ----
 httpS://REGISTERed#error=ERROR&state=BLACK_BOX
