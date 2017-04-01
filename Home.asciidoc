@@ -205,7 +205,7 @@ Time range is optional, data @ whole day will be authorized if none specified. E
 * id
 * gender
 * height
-* weight
+* weight (excluded by default)
 * nickname
 * avatar
 
