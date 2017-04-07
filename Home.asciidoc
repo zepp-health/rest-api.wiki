@@ -219,7 +219,7 @@ Time range is optional, data @ whole day will be authorized if none specified. E
 
 |activity_hourly
 |
-* date
+* date (always included)
 * lastSyncTime
 * time
 * steps
