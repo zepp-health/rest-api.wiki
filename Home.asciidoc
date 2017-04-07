@@ -221,7 +221,7 @@ Time range is optional, data @ whole day will be authorized if none specified. E
 |
 * date (always included)
 * lastSyncTime
-* time
+* time (always included)
 * steps
 * calories
 
