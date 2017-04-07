@@ -202,51 +202,60 @@ Time range is optional, data @ whole day will be authorized if none specified. E
 
 |profile
 |
-* id
+* userId
 * gender
 * height
 * weight (excluded by default)
-* nickname
+* nickName
 * avatar
 
 |activity_daily
 |
-* sync
+* date
+* lastSyncTime
 * steps
 * distance
 * calories
 
 |activity_hourly
 |
-* sync
+* date
+* lastSyncTime
+* time
 * steps
+* calories
 
 |sleep_daily
 |
+* date
+* lastSyncTime
 * start
 * stop
-* deep
-* shallow
-* awake
-* sync
+* deepSleepTime
+* shallowSleepTime
+* wakeTime
 
 |sleep_hourly
 |
+* date
+* lastSyncTime
 * start
 * stop
-* sync
 * mode
 
 |motion
 |
+* date
+* lastSyncTime
 * activeness
 * mode
 * steps
 
 |heartrate
 |
-* pulse
-* sync
+* date
+* lastSyncTime
+* heartRateData
 |====
 
 User denying or failed authorization will also be redirected E.g. (see above for # or ? appending) 
