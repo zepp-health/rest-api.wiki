@@ -211,7 +211,7 @@ Time range is optional, data @ whole day will be authorized if none specified. E
 
 |activity_daily
 |
-* date
+* date (always included)
 * lastSyncTime
 * steps
 * distance
@@ -227,7 +227,7 @@ Time range is optional, data @ whole day will be authorized if none specified. E
 
 |sleep_daily
 |
-* date
+* date (always included)
 * lastSyncTime
 * start
 * stop
@@ -237,7 +237,7 @@ Time range is optional, data @ whole day will be authorized if none specified. E
 
 |sleep_hourly
 |
-* date
+* date (always included)
 * lastSyncTime
 * start
 * stop
@@ -245,7 +245,7 @@ Time range is optional, data @ whole day will be authorized if none specified. E
 
 |motion
 |
-* date
+* date (always included)
 * lastSyncTime
 * activeness
 * mode
@@ -253,7 +253,7 @@ Time range is optional, data @ whole day will be authorized if none specified. E
 
 |heartrate
 |
-* date
+* date (always included)
 * lastSyncTime
 * heartRateData
 |====
