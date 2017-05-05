@@ -128,7 +128,7 @@ HTTP protocol should be strictly followed, including proper encoding of all the 
 
 * Can be "token=access" for Access Token.
 * Can be "token=refresh" for Refresh Token unless "response_type=token".
-* Can be "token=access&token=refresh" for both Access/Refresh Tokens.
+* Can be "token=access&token=refresh" for both Refresh Token (unless "response_type=token") & Access Token.
 * If not specified, request for Access Token.
 
 |region
