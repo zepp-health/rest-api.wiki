@@ -90,8 +90,12 @@ http://tools.ietf.org/html/rfc6749[OAuth 2.0] is supported for user authorizatio
 
 === Obtaining User Consent and Tokens (SDK for Native Mobile App)
 Huami provides SDK for native mobile apps. End users do not necessarily enter their user name and password again, but simply click _agree_ button to grant consent. The SDK launches Huami Mifit app or Huami Amazfit app, which users usually have already installed and signed in to view their activity data on a daily basis.
+See the document below to integrate Huami User Consent SDK  to your app.
 
-NOTE: For now, only Android Amazfit app supports SDK. Mifit App and iOS Amazfit app are not supported yet.
+ * https://github.com/huamitech/rest-api/Huami-User-Consent-SDK-for-iOS[iOS]
+ * https://github.com/huamitech/rest-api/Huami-User-Consent-SDK-for-Android[Android]
+
+NOTE: The SDKs have NOT been formally released, but ready for early integration. To get the lastets release schedule, please contact us.
 
 === Obtaining User Consent and Tokens (Web Site)
 
