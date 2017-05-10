@@ -29,7 +29,7 @@ We'd like to help you build website or application by accessing user activity da
 
 == 2. App Registration
 
-Typically you need to provide information about an application such as:
+Please send registration email to partner@huami.com, and we will reply in business hours. Typically you need to provide information about an application such as:
 
 . Application name
 . Logo (CDN) URLs for the application
@@ -372,7 +372,7 @@ httpS://REGISTERed#access_token=ACCESS_TOKEN&expires_in=SECONDsSINCE1970&state=B
 
 === Making Requests
 
-To make a request to the HuaMi Data API using OAuth 2.0, simply add an Authorization header to the HTTP request with the user's access token.
+To make a request to the HuaMi Data API using OAuth 2.0, simply add an Authorization header to the HTTP request with the user's access token. See <<4. Accessing Data>> for detailed description of all data APIs.
 
 *Example Request:*
 
@@ -513,7 +513,7 @@ The default lifetime of refreshToken is 10 years.
 
 == 4. Accessing Data
 
-See https://huamitech.github.io/rest-api/api-doc.html[Huami Web API Reference] for detail
+See https://huamitech.github.io/rest-api/api-doc.html[Huami Web API Reference] for details.
 
 == 5. Subscriptions
 
