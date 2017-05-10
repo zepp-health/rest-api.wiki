@@ -95,7 +95,7 @@ See the document below to integrate Huami User Consent SDK  to your app.
  * https://github.com/huamitech/rest-api/wiki/SDK-for-iOS[iOS]
  * https://github.com/huamitech/rest-api/wiki/SDK-for-Android[Android]
 
-NOTE: The SDKs have NOT been formally released, but ready for early integration. To get the lastets release schedule, please contact us.
+NOTE: The SDKs have NOT been formally released, but ready for early integration. To get the latest release schedule, please contact us.
 
 === Obtaining User Consent and Tokens (Web Site)
 
