@@ -1,0 +1,28 @@
+注：本文为华米授权iOS终端SDK的新手使用教程，只涉及教授SDK的使用方法，默认读者已经熟悉XCode开发工具的基本使用方法，以及具有一定的编程知识基础等。下文中的SDK都是指华米授权SDK   
+# 1.向华米注册你的应用程序id  
+# 2.下载SDK文件  
+# 3.搭建开发环境  
+## 3.1 通过CocoaPods集成  
+待定。。。
+## 3.2 手动集成
+[1] 在XCode中建立你的工程。  
+[2] 将SDK文件添加到你所建的工程中  
+[3] 在Xcode中，选择你的工程设置项，选中“TARGETS”一栏，在“info”标签栏的“URL type“添加“URL scheme”为你所注册的应用程序id，注意添加scheme的id需要默认添加hm前缀，即hmxxxxxxxx，其中xxxxxxxx就是你的id  
+[4] 在你需要使用SDK API的文件中import HMApi.h 头文件，并增加 HMApiDelegate 协议。  
+
+# 4.在代码中使用开发工具包   
+[1] 要使你的程序启动后SDK能响应你的程序，必须在代码中向SDK注册你的id。（如下图所示，在 AppDelegate 的 didFinishLaunchingWithOptions 函数中向SDK注册id）。    
+    <pre><code>- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+        [HMApi registerApp:@"hmxxxxxxxxxxxxxx" authPolicy:HMApiAuthPolicyMiFitFirst];
+        return YES;
+}</code></pre>  
+[2] 重写AppDelegate的openURL方法：  
+<pre><code>- (BOOL)application:(UIApplication *)app openURL:(NSURL *)url options:(NSDictionary<NSString *,id> *)options{
+    return [HMApi handleOpenURL:url delegate:self];
+}</code></pre>
+[3] 现在，你的程序要实现和SDK交互的具体请求与回应，因此需要实现HMApiDelegate协议的一个方法：  
+<pre><code>- (void)hmApiDelegateDidReceiveResponse:(HMBaseResponse *)response;</code></pre>
+如果第三方程序向支持授权的华米应用发送了sendReq的请求，那么hmApiDelegateDidReceiveResponse会被回调。sendReq请求调用后，会切到华米应用终端程序界面。  
+[4] 如果你的程序要授权，那么需要调用HMApi的sendRequest函数：  
+<pre><code>+ (BOOL)sendRequest:(HMBaseRequest *)request;</code></pre>
+至此，你已经能使用SDK的API内容了。如果想更详细了解每个API函数的用法，请查阅 官网API文档  
