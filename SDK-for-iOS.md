@@ -41,4 +41,5 @@ mifitauth
 如果第三方程序向支持授权的华米应用发送了sendReq的请求，那么hmApiDelegateDidReceiveResponse会被回调。sendReq请求调用后，会切到华米应用终端程序界面。  
 [4] 如果你的程序要授权，那么需要调用HMApi的sendRequest函数：  
 <pre><code>+ (BOOL)sendRequest:(HMBaseRequest *)request;</code></pre>
-至此，你已经能使用SDK的API内容了。如果想更详细了解每个API函数的用法，请查阅 官网API文档  
+至此，你已经能使用SDK的API内容了。   
+遇到错误码，请查阅<a href="https://github.com/huamitech/rest-api/wiki">官网API文档</a>  
