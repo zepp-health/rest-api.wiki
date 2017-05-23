@@ -1,4 +1,4 @@
-注：本文为华米授权iOS终端SDK的新手使用教程，只涉及教授SDK的使用方法，默认读者已经熟悉XCode开发工具的基本使用方法，以及具有一定的编程知识基础等。下文中的SDK都是指华米授权SDK   
+注：本文为华米授权iOS终端SDK的新手使用教程，只涉及教授SDK的使用方法，默认读者已经熟悉XCode开发工具的基本使用方法，以及具有一定的编程知识基础等。下文中的SDK都是指华米授权SDK<a href="https://github.com/huamiLilg/HMiOSAuthSDK">华米SDK Sample Demo源码</a>   
 # 1.向华米注册你的应用程序id  
 
 # 2.下载SDK文件  
@@ -8,7 +8,7 @@ SDK中只包含一个libHuamiSDK.framework
 待定。。。
 ## 3.2 手动集成
 [1] 在XCode中建立你的工程。  
-[2] 将SDK文件中包含的libHuamiSDK.framework添加到你所建的工程中 
+[2] 将SDK文件中包含的libHuamiSDK.framework文件导入到测试工程，把Framework同时添加到‘Embedded Binaries’中，如下图
 <img src="https://github.com/huamiLilg/HMiOSAuthSDK/blob/master/images/addFrameWork.png"  alt="添加framwork" />  
 [3] 在Xcode中，选择你的工程设置项，选中“TARGETS”一栏，在“info”标签栏的“URL type“添加“URL scheme”为你所注册的应用程序id，注意添加scheme的id需要默认添加hm前缀，即hmxxxxxxxx，其中xxxxxxxx就是你的id。效果图如下
 <img src="https://github.com/huamiLilg/HMiOSAuthSDK/blob/master/images/URLtypes.png"  alt="配置URLTypes" />
@@ -39,6 +39,7 @@ mifitauth
 <pre><code>- (void)hmApiDelegateDidReceiveResponse:(HMBaseResponse *)response;</code></pre>
 如果第三方程序向支持授权的华米应用发送了sendReq的请求，那么hmApiDelegateDidReceiveResponse会被回调。sendReq请求调用后，会切到华米应用终端程序界面。  
 [4] 如果你的程序要授权，那么需要调用HMApi的sendRequest函数：  
-<pre><code>+ (BOOL)sendRequest:(HMBaseRequest *)request;</code></pre>
-至此，你已经能使用SDK的API内容了。详细的使用请看<a href="https://github.com/huamiLilg/HMiOSAuthSDK">华米授权AuthDemo</a>   
+<pre><code>+ (BOOL)sendRequest:(HMBaseRequest *)request;</code></pre>  
+ 
+至此，你已经能使用SDK的API内容了。详细的使用请看<a href="https://github.com/huamiLilg/HMiOSAuthSDK.git">下载Sample Demo源码</a>   
 遇到错误码，请查阅<a href="https://github.com/huamitech/rest-api/wiki">官网API文档</a>  
