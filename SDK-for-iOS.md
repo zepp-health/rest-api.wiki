@@ -6,7 +6,8 @@
 待定。。。
 ## 3.2 手动集成
 [1] 在XCode中建立你的工程。  
-[2] 将SDK文件中包含的libHuamiSDK.framework添加到你所建的工程中  
+[2] 将SDK文件中包含的libHuamiSDK.framework添加到你所建的工程中 
+<img src="https://github.com/huamiLilg/HMiOSAuthSDK/blob/master/images/addFrameWork.png"  alt="添加framwork" />  
 [3] 在Xcode中，选择你的工程设置项，选中“TARGETS”一栏，在“info”标签栏的“URL type“添加“URL scheme”为你所注册的应用程序id，注意添加scheme的id需要默认添加hm前缀，即hmxxxxxxxx，其中xxxxxxxx就是你的id。效果图如下
 <img src="https://github.com/huamiLilg/HMiOSAuthSDK/blob/master/images/URLtypes.png"  alt="配置URLTypes" />
 [4] iOS9.0之后好需要在“info”标签栏中增加LSApplicationQueriesSchemes
@@ -21,12 +22,8 @@ mifitauth
 <img src="https://github.com/huamiLilg/HMiOSAuthSDK/blob/master/images/LSApplicationQueriesSchemes.png"  alt="配置白名单" />  
 
 # 4.在代码中使用开发工具包
-[1] 首先引入头文件HMApi和实现HMApiDelegate协议，代码如下
-<pre><code>	
-#import <libHuamiSDK/HMApi.h>
-@interface AppDelegate ()<HMApiDelegate>
-@end   
-</code></pre> 
+[1] 首先引入头文件HMApi和实现HMApiDelegate协议，图片如下
+<img src="https://github.com/huamiLilg/HMiOSAuthSDK/blob/master/images/refFramework.png"  alt="引入库" />  
 [1] 要使你的程序启动后SDK能响应你的程序，必须在代码中向SDK注册你的id。（在 AppDelegate 的 didFinishLaunchingWithOptions 函数中向SDK注册id）。    
     <pre><code>- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
         [HMApi registerApp:@"hmxxxxxxxxxxxxxx" authPolicy:HMApiAuthPolicyMiFitFirst];
