@@ -408,6 +408,10 @@ Authorization: Bearer TAQABAAAAAJ95lT4WrRdWtG3hog/0QvXTnUpL3FFxKOLBgm4JjIKJbSozX
 |Invalid parameter
 
 |303
+|-1015
+|The provided android package_id/code_signature or ios bundle_id is invalid
+
+|303
 |-2001
 |Not found
 
