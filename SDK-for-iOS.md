@@ -6,9 +6,11 @@
 待定。。。
 ## 3.2 手动集成
 [1] 在XCode中建立你的工程。  
-[2] 将SDK文件添加到你所建的工程中  
-[3] 在Xcode中，选择你的工程设置项，选中“TARGETS”一栏，在“info”标签栏的“URL type“添加“URL scheme”为你所注册的应用程序id，注意添加scheme的id需要默认添加hm前缀，即hmxxxxxxxx，其中xxxxxxxx就是你的id  
-[4] 在你需要使用SDK API的文件中import HMApi.h 头文件，并增加 HMApiDelegate 协议。  
+[2] 将SDK文件中包含的libHuamiSDK.framework添加到你所建的工程中  
+[3] 在Xcode中，选择你的工程设置项，选中“TARGETS”一栏，在“info”标签栏的“URL type“添加“URL scheme”为你所注册的应用程序id，注意添加scheme的id需要默认添加hm前缀，即hmxxxxxxxx，其中xxxxxxxx就是你的id
+<img src="https://github.com/huamiLilg/HMiOSAuthSDK/blob/master/images/URLtypes.png"  alt="配置URLTypes" />
+[4] iOS9.0之后好需要在“info”标签栏中增加LSApplicationQueriesSchemes
+<img src="https://github.com/huamiLilg/HMiOSAuthSDK/blob/master/images/LSApplicationQueriesSchemes.png"  alt="配置白名单" />  
 
 # 4.在代码中使用开发工具包   
 [1] 要使你的程序启动后SDK能响应你的程序，必须在代码中向SDK注册你的id。（如下图所示，在 AppDelegate 的 didFinishLaunchingWithOptions 函数中向SDK注册id）。    
