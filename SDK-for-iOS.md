@@ -4,8 +4,13 @@
 # 2.下载SDK文件  
 SDK中只包含一个libHuamiSDK.framework
 # 3.搭建开发环境  
-## 3.1 通过CocoaPods集成  
-待定。。。
+## 3.1 通过CocoaPods集成
+[1] 在XCode中建立你的工程。   
+[2] 在工程的Podfile里面添加以下代码：   
+<pre><code>	  
+    pod 'libHuamiSDK', :git => 'https://github.com/huamiLilg/HMiOSAuthSDK.git'
+</code></pre> 
+保存并执行pod install,然后用后缀为.xcworkspace的文件打开工程。
 ## 3.2 手动集成
 [1] 在XCode中建立你的工程。  
 [2] 将SDK文件中包含的libHuamiSDK.framework文件导入到测试工程，把Framework同时添加到‘Embedded Binaries’中，如下图
