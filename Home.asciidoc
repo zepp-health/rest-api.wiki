@@ -569,7 +569,7 @@ You can choose any modern Web technology to implement your service, following th
 The data field is a String in json format and its format is associated with the eventType value:
 
 |===
-|eventType|example|json field|Description
+|eventType|example|json path|Description
 
 |`receipt`
 |{"messageId"="e54d1d61-8246-48d1-9b9b-90b327b23dd5"}
