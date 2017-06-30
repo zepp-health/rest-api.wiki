@@ -74,13 +74,16 @@ Unless ending with unencoded # or ?, # or ? will be appended. If URI contains un
 |The activity scope includes activity data, such as steps, distance, calories consumed, and active minutes
 
 |sleep
-|The sleep scope includes sleep logs and related sleep analysis, such as the sleep start time, wake time, the duration of sleep
+|The sleep scope includes sleep logs and computed indexes, such as sleep start time, wake time, duration of sleep
 
 |heartrate
-|The heartrate scope includes the continuous heart rate data and related analysis
+|The heartrate scope includes continuous heart rate data and computed indexes.
 
 |motion
-|The motion scope includes the active,sleep and related analysis data in minutes, every day has a data section, a section contains 1440(total minutes of one day)*3 bytes
+|The motion scope includes raw motion sensor data per minute of a day, consists of 1440(total minutes of one day)*3 bytes
+
+|notifyme
+|allows 3rd-party applications to send notifications to a user, who typically gets notified by wristband/watch vibration, and then views the text message on wearables. Optionally, the user can tap their wearables, to acknowledge they have read the message. The read receipt will be pushed back to the message sender, see <<5. Subscriptions>>.
 
 |====
 
@@ -563,7 +566,7 @@ You can choose any modern Web technology to implement your service, following th
 
 |`data`
 |`No`
-|Extra information (in json object format) associated with the eventType. See below for detail
+|Extra information (in json object format) associated with the eventType. See below for details
 
 |===
 The data field is a String in json format and its format is associated with the eventType value:
@@ -571,10 +574,10 @@ The data field is a String in json format and its format is associated with the 
 |===
 |eventType|example|json path|Description
 
-|`receipt`
-|{"messageId"="e54d1d61-8246-48d1-9b9b-90b327b23dd5"}
+|`userNotificationStateChange`
+|{"messageId"="e54d1d61-8246-48d1-9b9b-90b327b23dd5", "state"="read"}
 |messageId
-|messageId is the message identifier generated at notification creation. You can track the notification state by this id
+|messageId is the message identifier generated at notification (3rd-party app sends to a user) creation. You can track the notification state by this id
 
 |===
 
