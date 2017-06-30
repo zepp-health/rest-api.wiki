@@ -563,7 +563,7 @@ You can choose any modern Web technology to implement your service, following th
 
 |`data`
 |`No`
-|Extra information (in json object format) associated with the eventType. For example, {"messageId"="e54d1d61-8246-48d1-9b9b-90b327b23dd5"} for receipt notification. See below for detail
+|Extra information (in json object format) associated with the eventType. See below for detail
 
 |===
 The data field is a String in json format and its format is associated with the eventType value:
