@@ -571,20 +571,22 @@ You can choose any modern Web technology to implement your service, following th
 |===
 The data field is a String in json format and its format is associated with the eventType value:
 
-[cols=",,,a"]
+[cols=",,a"]
 |===
-|eventType|Description|Example|Json path
+|eventType|Example|Description
 
-|`userNotificationStateChange`
-|Once 3rd-party app sends a message of notification to a user, it can track the notification state by receiving this event.
+|userNotificationStateChange
 |{"messageId":"e54d1d61-8246-48d1-9b9b-90b327b23dd5", "state":"read"}
-|* messageId, a unique identifier per message generated and returned upon user notification message creation. 3rd-party apps could correlate the state change event by this id.
+|Once 3rd-party app sends a message of notification to a user, it can track the notification state by receiving this event.
+
+* messageId, a unique identifier per message generated and returned upon user notification message creation. 3rd-party apps could correlate the state change event by this id.
 * state, _read_ indicates a user has read the message.
 
-|`physicalActivityStateChange`
-|this kind of event occurs when a user falls asleep, wakes up, or becomes other states.
+|physicalActivityStateChange
 |{"state":"asleep"}
-|state, indicates a user's current physical activity state, e.g. asleep, awake.
+|this kind of event occurs when a user falls asleep, wakes up, or becomes other states.
+
+* state, indicates a user's current physical activity state, e.g. asleep, awake.
 
 |===
 
