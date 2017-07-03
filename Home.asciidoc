@@ -52,7 +52,7 @@ There should be one URL per language, such as English, Chinese, Japanese, Korean
 ----
 . A short description of the application
 . A link to the application’s privacy policy
-. A list of redirect URIs
+. A list of redirect URIs. This is required for Web apps only. If you build native Android and/or iOS apps, redirect URIs can be skipped. Instead, our _User Consent SDK_ will return the authorization result.
 
 === Redirect URIs
 
@@ -74,10 +74,10 @@ Unless ending with unencoded # or ?, # or ? will be appended. If URI contains un
 |The activity scope includes activity data, such as steps, distance, calories consumed, and active minutes
 
 |sleep
-|The sleep scope includes sleep logs and computed indexes, such as sleep start time, wake time, duration of sleep
+|The sleep scope includes sleep logs and computed summary, such as sleep start time, wake time, duration of sleep
 
 |heartrate
-|The heartrate scope includes continuous heart rate data and computed indexes.
+|The heartrate scope includes continuous heart rate data and computed summary.
 
 |motion
 |The motion scope includes raw motion sensor data per minute of a day, consists of 1440(total minutes of one day)*3 bytes
@@ -554,7 +554,7 @@ You can choose any modern Web technology to implement your service, following th
 
 |`eventType`
 |`Yes`
-|The state-changed event name. For example, fellAsleep, activityUpdated.
+|The state-changed event type. For example, userNotificationStateChange, activityDataUpdated.
 
 |`eventTime`
 |`Yes`
@@ -571,13 +571,20 @@ You can choose any modern Web technology to implement your service, following th
 |===
 The data field is a String in json format and its format is associated with the eventType value:
 
+[cols=",,,a"]
 |===
-|eventType|example|json path|Description
+|eventType|Description|Example|Json path
 
 |`userNotificationStateChange`
-|{"messageId"="e54d1d61-8246-48d1-9b9b-90b327b23dd5", "state"="read"}
-|messageId
-|messageId is the message identifier generated at notification (3rd-party app sends to a user) creation. You can track the notification state by this id
+|Once 3rd-party app sends a message of notification to a user, it can track the notification state by receiving this event.
+|{"messageId":"e54d1d61-8246-48d1-9b9b-90b327b23dd5", "state":"read"}
+|* messageId, a unique identifier per message generated and returned upon user notification message creation. 3rd-party apps could correlate the state change event by this id.
+* state, _read_ indicates a user has read the message.
+
+|`physicalActivityStateChange`
+|this kind of event occurs when a user falls asleep, wakes up, or becomes other states.
+|{"state":"asleep"}
+|state, indicates a user's current physical activity state, e.g. asleep, awake.
 
 |===
 
