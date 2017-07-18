@@ -410,6 +410,11 @@ Authorization: Bearer TAQABAAAAAJ95lT4WrRdWtG3hog/0QvXTnUpL3FFxKOLBgm4JjIKJbSozX
 |-1004
 |Invalid parameter
 
+
+|303
+|-1011
+|User authorization has expired, please relogin again
+
 |303
 |-1015
 |The provided android package_id/code_signature or ios bundle_id is invalid
