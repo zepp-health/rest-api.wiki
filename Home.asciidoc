@@ -348,7 +348,7 @@ Content-Length: 617
 
 |`expires_in`
 |`Number`
-|Expire at some time stamp, UNIX time stamp(seconds)
+|access_token TTL in second
 
 |`refresh_token`
 |`String`
