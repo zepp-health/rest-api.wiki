@@ -8,7 +8,7 @@ SDK中只包含一个libHuamiSDK.framework
 [1] 在XCode中建立你的工程。   
 [2] 在工程的Podfile里面添加以下代码：   
 <pre><code>	  
-    pod 'libHuamiSDK', :git => 'https://github.com/huamiLilg/HMiOSAuthSDK.git'
+    pod 'libHuamiSDK', '= 1.0.0'
 </code></pre> 
 保存并执行pod install,然后用后缀为.xcworkspace的文件打开工程。
 ## 3.2 手动集成
@@ -32,19 +32,53 @@ mifitauth
 [1] 首先引入头文件HMApi和实现HMApiDelegate协议，图片如下
 <img src="https://github.com/huamiLilg/HMiOSAuthSDK/blob/master/images/refFramework.png"  alt="引入库" />  
 [1] 要使你的程序启动后SDK能响应你的程序，必须在代码中向SDK注册你的id。（在 AppDelegate 的 didFinishLaunchingWithOptions 函数中向SDK注册id）。    
-    <pre><code>- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    <pre><code>
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+//给的ID没有hm，但是注册的时候必须手动添加hm
         [HMApi registerApp:@"hmxxxxxxxxxxxxxx" authPolicy:HMApiAuthPolicyMiFitFirst];
         return YES;
-}</code></pre>  
+}
+</code></pre>  
 [2] 重写AppDelegate的openURL方法：  
-<pre><code>- (BOOL)application:(UIApplication *)app openURL:(NSURL *)url options:(NSDictionary<NSString *,id> *)options{
+<pre><code>
+//iOS9之前版本会调用这个方法
+- (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(nullable NSString *)sourceApplication annotation:(id)annotation {
     return [HMApi handleOpenURL:url delegate:self];
-}</code></pre>
+}
+//iOS9之后才支持的这个方法
+- (BOOL)application:(UIApplication *)app openURL:(NSURL *)url options:(NSDictionary<NSString *,id> *)options{
+    return [HMApi handleOpenURL:url delegate:self];
+}
+</code></pre>
 [3] 现在，你的程序要实现和SDK交互的具体请求与回应，因此需要实现HMApiDelegate协议的一个方法：  
-<pre><code>- (void)hmApiDelegateDidReceiveResponse:(HMBaseResponse *)response;</code></pre>
+<pre><code>
+- (void)hmApiDelegateDidReceiveResponse:(HMBaseResponse *)response{
+    if (response.errorCode == HMApiSuccess) {
+        if (response.type == HMAppRequestTypeAuth) {
+            UIAlertController *alertController = [UIAlertController alertControllerWithTitle:@"授权成功" message:nil preferredStyle:UIAlertControllerStyleAlert];
+            [alertController addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleCancel handler:nil]];
+            [self.window.rootViewController presentViewController:alertController animated:YES completion:nil];
+        }
+    } else if (response.errorCode == HMApiErrCodeUserCancel){
+        if (response.type == HMAppRequestTypeAuth) {
+            UIAlertController *alertController = [UIAlertController alertControllerWithTitle:@"取消授权" message:nil preferredStyle:UIAlertControllerStyleAlert];
+            [alertController addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleCancel handler:nil]];
+            [self.window.rootViewController presentViewController:alertController animated:YES completion:nil];
+        }
+    } else if (response.errorCode == HMApiErrCodeAuthDeny){
+        if (response.type == HMAppRequestTypeAuth) {
+            UIAlertController *alertController = [UIAlertController alertControllerWithTitle:@"授权失败" message:response.errorMessage preferredStyle:UIAlertControllerStyleAlert];
+            [alertController addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleCancel handler:nil]];
+            [self.window.rootViewController presentViewController:alertController animated:YES completion:nil];
+        }
+    }
+}
+</code></pre>
 如果第三方程序向支持授权的华米应用发送了sendReq的请求，那么hmApiDelegateDidReceiveResponse会被回调。sendReq请求调用后，会切到华米应用终端程序界面。  
 [4] 如果你的程序要授权，那么需要调用HMApi的sendRequest函数：  
-<pre><code>+ (BOOL)sendRequest:(HMBaseRequest *)request;</code></pre>  
+<pre><code>
++ (BOOL)sendRequest:(HMBaseRequest *)request;
+</code></pre>  
  
 至此，你已经能使用SDK的API内容了。详细的使用请看<a href="https://github.com/huamiLilg/HMiOSAuthSDK.git">下载Sample Demo源码</a>   
 遇到错误码，请查阅<a href="https://github.com/huamitech/rest-api/wiki">官网API文档</a>  
