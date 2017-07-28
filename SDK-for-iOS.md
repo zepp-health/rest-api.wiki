@@ -24,6 +24,8 @@ midong
 midongauth
 mifit
 mifitauth
+huamiwatch
+watchauth
 </code></pre> 
 效果图如下
 <img src="https://github.com/huamiLilg/HMiOSAuthSDK/blob/master/images/LSApplicationQueriesSchemes.png"  alt="配置白名单" />  
