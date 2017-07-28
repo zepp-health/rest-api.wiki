@@ -1,0 +1,42 @@
+## 受众
+第三方app需要访问用户数据（基本信息、步数、跑步、睡眠等）。如果是小米运动app内部的三方，请参见 https://github.com/huamitech/rest-api/wiki/%E5%B0%8F%E7%B1%B3%E8%BF%90%E5%8A%A8App%E5%86%85%E6%B4%BB%E5%8A%A8%E6%8E%A5%E5%85%A5%E5%BC%80%E6%94%BE%E5%B9%B3%E5%8F%B0API%E6%8C%87%E5%8D%97[小米运动App内活动接入开放平台API指南]
+
+## 接入入口
+### Android App
+https://github.com/huamitech/rest-api/wiki/SDK-for-Android[Android app接入指南]
+
+### IOS App
+https://github.com/huamitech/rest-api/wiki/SDK-for-iOS[IOS app接入指南]
+
+### 授权结果
+在拉起小米运动app，用户点击授权后，sdk会返回如下信息
+
+|====
+|参数名|描述|示例
+
+|access_token
+|访问开放平台API所需的OAuth 2.0的凭证
+|TAQABAAAAAJ95lT4WrRdWtG3hog/0QvXTnUpL3FFxKOLBgm4JjIKJbSozXYxtltsQzBz0Z9PXDiIKBUOLMfjWX5Je6tGEdXLeaYeCEVS0dVYMWG+p+Y7avcVe0SWY4jITNGfuq/tlNLK9cACSkIW/L6Mnb9YNp4CzQDo7dU9WrxK87aOJ7gAlE4leZKeCM3+xLY3zRs3BGZEwrsCmEMqPr14rrD2KHny6aD2UvGQfXdVGVExe8jRbMLw2L2KdRWrxEW7vZRzXdw==
+
+|refresh_token
+|当access_token过期时，用来获取新的access_token。目前的有效期是10年，但只能在用户的授权期内进行refresh
+|TAQEBAAAAAC7iIWnqI4uE6UgCUiBRg887o9H48QS3IhW5b8c4aJQtyn2ED73TeJKxhWhxVg5+e5lM8Gv5il9FWbQjG5rDKCVnLZ2VGxqrcj6pcAXrLmOQeTePl9dF507jX3awUjQ9RIi7PQhD5MzOlvNIciBhy6hrxU2u5pLt0uTWTJC36blvkwAmdZXQwIpxz2cJPfgTKWGGM1v4IT8uWkYRMWnvYUWOXoPvubp7MRRdVPyngtcbq3aAYCMMmbHilZs8x/jALQ==
+
+|expires_in
+|access_token的过期时长，单位秒。目前的过期时长为90天
+|7776000
+
+|token_type
+|token的种类，目前只会为Bearer
+|Bearer
+
+|====
+
+== 访问开放平台API
+
+在拿到用户的access_token之后，就可以访问开放平台的API了。具体参见API文档 https://huamitech.github.io/rest-api/api-doc.html
+
+## 技术支持
+华米第三方技术支持群 478417193，申请加入请填写公司-姓名。
+
+CAUTION: 注意如果没有填写公司/姓名，加入请求不会被通过
