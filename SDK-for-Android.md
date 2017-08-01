@@ -13,8 +13,8 @@
 // APP_ID和APP_KEY开发者预先申请好
 // 1.创建OpenAuthorize对象
 mOpenAuthorize = new OpenAuthorize(context)
+    .secretEnable(true) // 是否安全加密
     .setAppId(APP_ID)
-    .targetApp(Constants.TARGET_APP) // 不设置默认是小米运动
     .setAuthCallback(new Callback<AuthResults>() {
         @Override
         public void onResults(AuthResults results) {
@@ -64,6 +64,10 @@ mOpenAuthorize.startGetAccessToken(activity);
 如何获取APK签名信息
 ===
 请安装输入App包名信息，点击计算。
+
+SDK开发资料
+===
+[资料下载](https://github.com/liutz/oauth-Android-sdk)
 
 更多OAuth资料？
 ===
