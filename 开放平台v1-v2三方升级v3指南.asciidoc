@@ -1,0 +1,58 @@
+## 受众
+目前使用华米V1/V2开放平台接入的第三方app
+
+## 为什么要迁移
+* 华米V1/V2开放平台只支持使用小米账号登录华米app的用户。随着2017年6月份小米运动app3.0的上线，小米运动app也同时支持使用微信账号登录的用户。因为微信账号的普遍性和便利性，使用微信账号登录小米运动的用户正在快速增加。目前只有华米V3开方平台支持获取使用微信账号登录小米运动app的用户数据
+* V3版的API可以支持更多的应用场景。而且即将推出V1/V2版本没有的主动推送功能。之后还计划支持 http://graphql.org/[GraphQL]的接口
+* 华米开放平台V3是基于业界标准OAuth 2.0构建的平台，授权接口标准，用户和三方都容易理解
+* 后续华米只会在V3平台上增加新的数据和功能，V1/V2平台会逐渐停止维护直至服务停止
+
+## 迁移时间表
+
+* 2017年8月7日可以开始迁移
+* 2017年11月30日V1/V2版本的服务停止维护（相关bug不会被fix）
+* 2017年12月15日V1/V2版本的服务停止运行
+
+## 术语定义
+* 小米ID: 使用小米账号登录/授权的情况下，V1由小米方，V2由华米方，返回的userId
+* 华米ID: 华米为为一个用户分配的唯一ID。每一个使用小米账号登录的用户会对应一个唯一的华米ID；每一个使用微信登录的用户也会有一个对应的唯一的华米ID
+* 华米开放平台V1: 直接通过在 https://dev.mi.com[小米开放平台]注册app，获取小米access_token来访问数据的版本
+* 华米开放平台V2: 通过华米给定地址https://openapi.mi-ae.cn/xiaomiLogin.json来进行授权的版本
+* 华米开放平台V3: 通过华米给定地址https://user.huami.com，或者https://users-cn.huami.com进行授权，或通过集成授权sdk拉起小米运动app进行授权的方式
+
+## 迁移要做的工作
+1. 转换为华米ID
+2. 改变授权接入方式
+3. 使用V3的API接口
+
+其中1和2因为可能涉及到Native App的升级，需要尽快开始着手。
+
+IMPORTANT: 如果有在Native App中直接调用华米开放平台V1/V2版本的情况，步骤3也需要尽快展开
+
+TIP: 使用新的授权接入方式后获取的access_token可以用来访问V1和V2的接口。V1中的token传递参数为hm_access_token，V2中的token传递参数为appToken，将获取到的access_token值传入这两个参数即可
+
+### 转换为华米ID
+如果有在服务端存储中使用V1/V2授权过程中获得的小米ID标识用户的情况，则需要将其转换为华米ID。我们提供了在线的ID转化接口，包括单个转换和批量转换，以便第三方实时/批量转换ID。ID转换的API接口请参见 https://huamitech.github.io/rest-api/api-id-doc.html[华米ID转换API]
+
+CAUTION: 请不要在小米运动服务的高峰期调用批量转换接口。批量转换的时间请在**每天00:00-5:00和12:00-17:00**进行。如果是新用户的单个ID实时转换，因为量一般不会很大，可以在任何时间进行。目前单个ID转化的流量上限为100次/秒
+
+### 改变接入方式
+使用V3版本的开放平台，需要将老的V1/V2的接入方式转换为V3的接入方式，分为下面几种情况
+* Native App接入，请参见 https://github.com/huamitech/rest-api/wiki/%E4%B8%89%E6%96%B9Natvie-App%E6%8E%A5%E5%85%A5%E5%8D%8E%E7%B1%B3%E5%BC%80%E5%8F%91%E5%B9%B3%E5%8F%B0%E6%8C%87%E5%8D%97[Native App接入指南]
+* Web接入，请参见 https://github.com/huamitech/rest-api/wiki[Web接入指南]
+
+## 建议的迁移方式
+1. 转换华米ID。在用户流量低的时间段，停服，通过API进行小米ID->华米ID的批量转换。如果服务代码中有任何接收老版本app上传的小米ID的入口，通过调用ID转化API进行实时转换，上线更改后的服务代码。通过这两步，可以保证存量和新的用户都使用华米ID来标识
+
+2. 在新版本的app中更改接入方式。如果需要向服务端传递华米用户的ID，使用获取的access_token调用 https://huamitech.github.io/rest-api/api-doc.html#_user[用户基本信息接口API]。该API的返回的userId字段即为华米ID
+
+IMPORTANT: V1的三方在转换接入方式后必须让用户重新授权。由于V1的三方走的是小米的授权，华米方无法获得授权信息，随意需要重新授权
+
+TIP: 如果在步骤1中已经有从小米ID转化为华米ID的逻辑，在app传递华米ID的情况下，则不需要进行转换
+
+3. 在服务端转换华米API为V3版本
+
+### 使用V3的开放平台API
+请参见 https://huamitech.github.io/rest-api/api-doc.html[开放平台API Reference]
+
+TIP: V2的三方之前获取的appToken可以复用，可以传递到V3 API的Authorzation header中。这样的支持是为了避免让V2的三方已经授权的用户再次授权
