@@ -85,6 +85,12 @@ Unless ending with unencoded # or ?, # or ? will be appended. If URI contains un
 |notifyme
 |allows 3rd-party applications to send notifications to a user, who typically gets notified by wristband/watch vibration, and then views the text message on wearables. Optionally, the user can tap their wearables, to acknowledge they have read the message. The read receipt will be pushed back to the message sender, see <<5. Subscriptions>>.
 
+|sport
+|Including summary data for user activities like cycling, running
+
+|sportDetail
+|Including detail data for user activities like cycling, running
+
 |====
 
 == 3. Authentication
