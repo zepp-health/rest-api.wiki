@@ -67,4 +67,4 @@ TIP: 如果在步骤1中已经有从小米ID转化为华米ID的逻辑，在app�
 TIP: V2的三方之前获取的appToken可以复用，可以传递到V3 API的Authorzation header中。这样的支持是为了避免让V2的三方已经授权的用户再次授权
 
 ## 获取帮助
-如果遇到问题，请在https://github.com/huamitech/rest-api/issues[Issues]中提出，我们会尽快答复。
+如果遇到问题，请在 https://github.com/huamitech/rest-api/issues[Issues] 中提出，我们会尽快答复。
