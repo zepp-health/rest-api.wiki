@@ -289,6 +289,8 @@ Once your service receives an _Authorization Code_, use it to exchange for acces
 
 NOTE: Do not store your _client secret_ in your client appliction. Making the request from a backend server protects your client secret from being stolen.
 
+NOTE: The authorization code will expire after 5 minutes and you will receive error like {"code":-1004, "message":"Invalid parameter 'code'"}
+
 *Request structure*
 
 [source,http,options="wrap"]
