@@ -55,7 +55,7 @@ CAUTION: 请不要在小米运动服务的高峰期调用批量转换接口。�
 
 2, 在新版本的app中更改接入方式。如果需要向服务端传递华米用户的ID，使用获取的access_token调用 https://huamitech.github.io/rest-api/api-doc.html#_user[用户基本信息接口API]。该API的返回的userId字段即为华米ID
 
-IMPORTANT: V1的三方在转换接入方式时需要使用小米的access_token来转换华米v3的access_token来避免用户重新授权。转换的API请参见 http://to-be-added (2017年8月11日之前提供)
+IMPORTANT: V1的三方在转换接入方式时需要使用小米的access_token来转换华米v3的access_token来避免用户重新授权。转换的API请参见 https://huamitech.github.io/rest-api/api-token.html [小米access_token换华米access_token]
 
 TIP: 如果在步骤1中已经有从小米ID转化为华米ID的逻辑，在app传递华米ID的情况下，则不需要进行转换
 
