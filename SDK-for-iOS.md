@@ -8,16 +8,17 @@ SDK中只包含一个libHuamiSDK.framework
 [1] 在XCode中建立你的工程。   
 [2] 在工程的Podfile里面添加以下代码：   
 <pre><code>	  
-    pod 'libHuamiSDK', '= 1.0.0'
+    pod 'libHuamiSDK', '= 1.0.1'
 </code></pre> 
 保存并执行pod install,然后用后缀为.xcworkspace的文件打开工程。
 ## 3.2 手动集成
 [1] 在XCode中建立你的工程。  
 [2] 将SDK文件中包含的libHuamiSDK.framework文件导入到测试工程，把Framework同时添加到‘Embedded Binaries’中，如下图
 <img src="https://github.com/huamiLilg/HMiOSAuthSDK/blob/master/images/addFrameWork.png"  alt="添加framwork" />  
-[3] 在Xcode中，选择你的工程设置项，选中“TARGETS”一栏，在“info”标签栏的“URL type“添加“URL scheme”为你所注册的应用程序id，注意添加scheme的id需要默认添加hm前缀，即hmxxxxxxxx，其中xxxxxxxx就是你的id。效果图如下
+## 3.3 配置华米ID
+[1] 在Xcode中，选择你的工程设置项，选中“TARGETS”一栏，在“info”标签栏的“URL type“添加“URL scheme”为你所注册的应用程序id，注意添加scheme的id需要默认添加hm前缀，即hmxxxxxxxx，其中xxxxxxxx就是你的id。效果图如下
 <img src="https://github.com/huamiLilg/HMiOSAuthSDK/blob/master/images/URLtypes.png"  alt="配置URLTypes" />
-[4] iOS9.0之后好需要在“info”标签栏中增加LSApplicationQueriesSchemes
+[2] iOS9.0之后好需要在“info”标签栏中增加LSApplicationQueriesSchemes
 <pre><code>	
 LSApplicationQueriesSchemes
 midong
