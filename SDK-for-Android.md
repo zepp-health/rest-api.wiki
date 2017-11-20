@@ -63,7 +63,7 @@ mOpenAuthorize.startGetAccessToken(activity);
 
 如何获取APK签名信息
 ===
-##### 1）运行keytool命令
+##### 方法1）运行keytool命令
 ```
 keytool -exportcert -alias 'Nom Nom Eat' -keystore nomnom.jks |openssl sha1 -binary | openssl base64
 ```
@@ -71,7 +71,7 @@ keytool -exportcert -alias 'Nom Nom Eat' -keystore nomnom.jks |openssl sha1 -bin
 1，使用上述命令请替换-alias 和 -keystore后面的部分，只需要替换这两处即可。<br />
 2，-alias后面跟的是自己的keystore新建时对应的alias，-keystore后面是签名的文件(jks或keystore格式）。
 
-##### 2）安装OauthSample工具
+##### 方法2）安装OauthSample工具
 输入你的应用包名如：com.aa.cc，点击计算按钮。
 
 SDK开发资料
