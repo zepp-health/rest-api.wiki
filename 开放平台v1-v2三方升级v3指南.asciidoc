@@ -68,3 +68,6 @@ TIP: V2的三方之前获取的appToken可以复用，可以传递到V3 API的Au
 
 ## 获取帮助
 如果遇到问题，请在 https://github.com/huamitech/rest-api/issues[Issues] 中提出，我们会尽快答复。
+
+## FAQ
+常见问题请参见 https://github.com/huamitech/rest-api/wiki/FAQ[FAQ]
