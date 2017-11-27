@@ -40,3 +40,5 @@ https://github.com/huamitech/rest-api/wiki/SDK-for-iOS[IOS app接入指南]
 华米第三方技术支持群 478417193，申请加入请填写公司-姓名。
 
 CAUTION: 注意如果没有填写公司/姓名，加入请求不会被通过
+
+##常见问题请参见https://github.com/huamitech/rest-api/wiki/FAQ[FAQ]
