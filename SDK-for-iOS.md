@@ -39,6 +39,11 @@ watchauth
     <pre><code>
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
 //给的ID没有hm，但是注册的时候必须手动添加hm
+/* 华米授权策略,由于账号数据不互通，暂时只能用这三种策略，其他策略暂时不建议使用
+HMApiAuthPolicyHealthOnly:   只用华米健康
+HMApiAuthPolicyMiFitOnly:    只用小米运动
+HMApiAuthPolicyWatchOnly:    只用手表助手
+*/
         [HMApi registerApp:@"hmxxxxxxxxxxxxxx" authPolicy:HMApiAuthPolicyMiFitFirst];
         return YES;
 }
