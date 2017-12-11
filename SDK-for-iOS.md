@@ -17,7 +17,23 @@ SDK中只包含一个libHuamiSDK.framework
 [3] 在Xcode中，选择你的工程设置项，选中“TARGETS”一栏，在“Build Settings”标签栏的“Other c Flag“添加“-ObjC”效果图如下
 <img src="https://github.com/huamiLilg/HMiOSAuthSDK/blob/master/images/OtherCFlag.png"  alt="配置Other c Flag" /> 
 ## 3.3 配置华米ID
-[1] 在Xcode中，选择你的工程设置项，选中“TARGETS”一栏，在“info”标签栏的“URL type“添加“URL scheme”为你所注册的应用程序id，注意添加scheme的id需要默认添加hm前缀，即hmxxxxxxxx，其中xxxxxxxx就是你的id。效果图如下
+[1] 在Xcode中，选择你的工程设置项，选中“TARGETS”一栏，在“info”标签栏的“URL type“添加“URL scheme”为你所注册的应用程序id，注意添加scheme的id需要默认添加$(PRODUCT_BUNDLE_IDENTIFIER).前缀，即$(PRODUCT_BUNDLE_IDENTIFIER).xxxxxxxx，其中xxxxxxxx就是你的id。代码如下 
+<pre><code>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>huami</string>
+			<key>CFBundleURLName</key>
+			<string>huami</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>$(PRODUCT_BUNDLE_IDENTIFIER).xxxxxxxx</string>
+			</array>
+		</dict>
+	</array>
+</code></pre> 
+效果图如下
 <img src="https://github.com/huamiLilg/HMiOSAuthSDK/blob/master/images/URLtypes.png"  alt="配置URLTypes" /> 
 [2] iOS9.0之后好需要在“info”标签栏中增加LSApplicationQueriesSchemes
 <pre><code>	
@@ -44,8 +60,8 @@ HMApiAuthPolicyHealthOnly:   只用华米健康
 HMApiAuthPolicyMiFitOnly:    只用小米运动
 HMApiAuthPolicyWatchOnly:    只用手表助手
 */
-        [HMApi registerApp:@"hmxxxxxxxxxxxxxx" authPolicy:HMApiAuthPolicyMiFitFirst];
-        return YES;
+    [HMApi registerAppWithAuthPolicy:HMApiAuthPolicyMiFitFirst];    
+    return YES;
 }
 </code></pre>  
 [2] 重写AppDelegate的openURL方法：  
