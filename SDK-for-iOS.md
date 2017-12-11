@@ -34,7 +34,7 @@ SDK中只包含一个libHuamiSDK.framework
 	</array>
 </code></pre> 
 效果图如下
-<img src="https://github.com/huamiLilg/HMiOSAuthSDK/blob/master/images/URLtypes.png"  alt="配置URLTypes" /> 
+<img src="https://github.com/huamiLilg/HMiOSAuthSDK/blob/master/images/LSApplicationQueriesSchemes.png"  alt="配置URLTypes" /> 
 [2] iOS9.0之后好需要在“info”标签栏中增加LSApplicationQueriesSchemes
 <pre><code>	
 LSApplicationQueriesSchemes
