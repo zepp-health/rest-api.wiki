@@ -1,3 +1,4 @@
+### 一定要确保华米应用(小米运动、手表助手)已经登录，否则只会唤起app而无法授权！！！
 注：本文为华米授权iOS终端SDK的新手使用教程，只涉及教授SDK的使用方法，默认读者已经熟悉XCode开发工具的基本使用方法，以及具有一定的编程知识基础等。下文中的SDK都是指华米授权SDK<a href="https://github.com/huamiLilg/HMiOSAuthSDK">华米SDK Sample Demo源码</a>   
 # 1.向华米注册你的应用程序id  
 
