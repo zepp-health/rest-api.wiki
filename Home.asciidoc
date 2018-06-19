@@ -418,10 +418,25 @@ Authorization: Bearer TAQABAAAAAJ95lT4WrRdWtG3hog/0QvXTnUpL3FFxKOLBgm4JjIKJbSozX
 |-1004
 |Invalid parameter
 
+|400
+|-1009
+|partner has been offline, please contact the service provider
+
+|401
+|-1010
+|Unauthorized resources
 
 |401
 |-1011
 |User authorization has expired, please relogin again
+
+|400
+|-1012
+|Method type not allowd
+
+|400
+|-1013
+|Unsupported Media Type
 
 |401
 |-1015
