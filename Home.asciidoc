@@ -569,6 +569,13 @@ You can choose any modern Web technology to implement your service, following th
 
 [source,http,options="nowrap"]
 ----
+POST /fake HTTP/1.1
+Content-Type: application/json
+Accept: application/json
+Host: api-open.huami.com
+Content-Length: 247
+
+{"userId":"1000000296","eventType":"userNotificationStateChange","eventTime":1499736115,"resourceTime":1499736115,"data":"{\"messageId\":\"973092ed-2cbd-4c62-94a9-173df7bd90e3:2940419362109032751\",\"time\":1498214663,\"state\":\"MESSAGE_READ\"}"}
 ----
 
 *Request parameters*
