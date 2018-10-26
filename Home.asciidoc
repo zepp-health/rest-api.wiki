@@ -666,7 +666,7 @@ Url.encode(
     RSA_SHA1.getSignature(request.payload)))
 ----
 
-The RSA public key is placed at PLACE_HOLDER
+The RSA public key is placed at https://user-cn.huami.com/certificates/rsa_public_key.pem
 
 Your service decodes the signature in the opposite way as Huami did, then verifies the signature with the request body. If signature verification fails, your service should stop processing that notification.
 
