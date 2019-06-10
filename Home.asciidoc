@@ -23,7 +23,7 @@ toc::[]
 
 Welcome to the Huami API document.
 
-Huami is the second largest manufacturer of wearables in the world. Our mission is to seamlessly connect our biomechanical signals and daily activities with smart data services to promote an active and healthy lifestyle while making our lives easier. 
+Huami is a leading world class manufacturer of wearables. Our mission is to seamlessly connect our bio-mechanical signals and daily activities with smart data services to promote an active and healthy lifestyle while making our lives easier. 
 
 We'd like to help you build website or application by accessing user activity data tracked with our wearables (include Mi Band series, Amazfit ARC / PACE / EQUATOR / MOONBEAM).
 
@@ -95,7 +95,7 @@ Unless ending with unencoded # or ?, # or ? will be appended. If URI contains un
 
 == 3. Authentication
 
-http://tools.ietf.org/html/rfc6749[OAuth 2.0] is supported for user authorization and API authentication. As the OAuth 2.0 framework defines, your applications need to obtain an _Access Token_ when a Huami user authorizes your app to access their data. The _Access Token_ should always be included in every HTTP request to Huami Web API. A _Refresh Token_ should be preferrably obtained at the same time. For security season, _Access Token_ has a short lifetime, while _Refresh Token_ is designed to renew _Access Tokens_.
+http://tools.ietf.org/html/rfc6749[OAuth 2.0] is supported for user authorization and API authentication. As the OAuth 2.0 framework defines, your applications need to obtain an _Access Token_ when a Huami user authorizes your app to access their data. The _Access Token_ should always be included in every HTTP request to Huami Web API. A _Refresh Token_ should be preferably obtained at the same time. For security season, _Access Token_ has a short lifetime, while _Refresh Token_ is designed to renew _Access Tokens_.
 
 === Obtaining User Consent and Tokens (SDK for Native Mobile App)
 Huami provides SDK for native mobile apps. End users do not necessarily enter their user name and password again, but simply click _agree_ button to grant consent. The SDK launches Huami Mifit app or Huami Amazfit app, which users usually have already installed and signed in to view their activity data on a daily basis.
@@ -287,7 +287,7 @@ httpS://REGISTERed?code=AUTHORIZATION&state=BLACK_BOX
 ===== Exchanging an Authorization Code for an Access Token
 Once your service receives an _Authorization Code_, use it to exchange for access token.
 
-NOTE: Do not store your _client secret_ in your client appliction. Making the request from a backend server protects your client secret from being stolen.
+NOTE: Do not store your _client secret_ in your client application. Making the request from a back-end server protects your client secret from being stolen.
 
 NOTE: The authorization code will expire after 5 minutes and you will receive error like {"code":-1004, "message":"Invalid parameter 'code'"}
 
@@ -373,7 +373,7 @@ $ curl 'https://auth.huami.com/oauth2/access_token' -i -X POST -H 'Accept: appli
 
 ==== Implicit Grant Flow
 
-In the implicit flow, instead of issuing the client an authorization code, the client is issued an access token directly. However, this convenience should be weighed against the security implications of using implicit grants, such as being exposed to unauthorized parties (when the access token is transmitted in the URI fragment), or https://tools.ietf.org/html/rfc6749#section-10.16[misuse of access token to impersonate resource owner].
+In the implicit flow, instead of issuing the client an authorization code, the client is issued an access token directly. However, this convenience should be weighted against the security implications of using implicit grants, such as being exposed to unauthorized parties (when the access token is transmitted in the URI fragment), or https://tools.ietf.org/html/rfc6749#section-10.16[misuse of access token to impersonate resource owner].
 
 Access/Refresh Token(s) will be redirected for above "token=access" and/or "token=refresh" E.g. (see above for # or ? appending)
 [source,http,options="wrap"]
@@ -428,11 +428,11 @@ Authorization: Bearer TAQABAAAAAJ95lT4WrRdWtG3hog/0QvXTnUpL3FFxKOLBgm4JjIKJbSozX
 
 |401
 |-1011
-|User authorization has expired, please relogin again
+|User authorization has expired, please re-login again
 
 |400
 |-1012
-|Method type not allowd
+|Method type not allowed
 
 |400
 |-1013
@@ -552,9 +552,9 @@ See https://huamitech.github.io/rest-api/api-doc.html[Huami Web API Reference] f
 
 == 5. Subscriptions
 
-NOTE: Subscription notification is not available yet.
+NOTE: Subscription notification is available to invited partners only.
 
-Subscription notification is a near real-time solution to allow third-party applications to be notified when certain event happpens on Huami users. Your applications can listen and wait to receive the lastest user state-changed events, rather than constantly polling on user data.
+Subscription notification is a near real-time solution to allow third-party applications to be notified when certain event happens on Huami users. Your applications can listen and wait to receive the latest user state-changed events, rather than constantly polling on user data.
 
 This is a complementary technology to calling Web API. The content in notifications may not have all information your application needs. In that case, you application must make appropriate Web API calls to retrieve the actual data, see <<4. Accessing Data>>. Also, for many reasons, notifications do *NOT guarantee* 100% delivery success rate. Your application design should accommodate that, e.g. retrieve user data, periodically or when your application being brought to foreground.
 
@@ -632,7 +632,7 @@ The data field is a String in json format and its format is associated with the 
 |===
 
 *Response structure*
-Your service must respond HTTP Code *204 No Content*, as an aknowledgement to a successful notification delivery.
+Your service must respond HTTP Code *204 No Content*, as an acknowledgement to a successful notification delivery.
 
 [source,http,options="nowrap"]
 ----
@@ -655,18 +655,18 @@ $ curl 'https://api-open.huami.com/fake' -i -X POST \
         }]'
 ----
 
-==== Design for High Availabity and Low Latency
-Your service should respond as soon as possible. Store received events locally and process them later asynchorously. If your service cannot respond in *two seconds*, Huami will mark your service as _failed to respond_. Huami will retry three times in one minute, and eventually stop your subscription without warning.
+==== Design for High Availability and Low Latency
+Your service should respond as soon as possible. Store received events locally and process them later asynchronously. If your service cannot respond in *two seconds*, Huami will mark your service as _failed to respond_. Huami will retry three times in one minute, and eventually stop your subscription without warning.
 
 ==== HTTPS Only
-To provent user data from being compromised on Internet trafic, Huami always sends HTTPS requests to default port 443. You must register a URI starting with [underline]##HTTPS://##.
+To prevent user data from being compromised on Internet traffic, Huami always sends HTTPS requests to default port 443. You must register a URI starting with [underline]##HTTPS://##.
 
 CAUTION: Self-signed certificates are not supported.
 
 ==== Verifying the Request
-Huami puts a *_Huami-Signature_* header in every request for security. Your service must verify the imcoming requests have not been tampered. Signature verfication success proves the content of the request is indeed generated by Huami. 
+Huami puts a *_Huami-Signature_* header in every request for security. Your service must verify the incoming requests have not been tampered. Signature verification success proves the content of the request is indeed generated by Huami. 
 
-NOTE: Attachers may resend or playback the request if they ever captured the request payload. Your service should handle those repeated requests, just like the same notification has been delivered more than once.
+NOTE: Attackers may resend or playback the request if they ever captured the request payload. Your service should handle those repeated requests, just like the same notification has been delivered more than once.
 
 ===== Huami-Signature
 Signature is computed from the notification request payload with the standard RSA-SHA1 algorithm. The signature will be BASE64 encoded and then URL encoded. Pseudo code: 
