@@ -29,7 +29,7 @@ We'd like to help you build website or application by accessing user activity da
 
 == 2. App Registration
 
-Please send registration email to datapartner@huami.com, with a short introduction to your organization and your application. In the follow-up registration emails, typically you need to provide information about an application such as:
+To apply for data cooperation, please go to the official website (https://dev.huami.com/#/home) to register and submit an application. The review period is 3-7 days, please wait patiently. After the review is passed, please submit the content you want to cooperate in time. If there is no approval or feedback for a long time after submitting the cooperation content, please send an email to datapartner@huami.com. The submission of the cooperation content includes: your country, your platform name, your platform business situation, how many users do you have, and what you need What support do we do. Data cooperation currently only supports corporate users, not individual users; if you are a PhD for scientific research purposes, you need to apply in the name of the school. Typically you need to provide information about an application such as:
 
 . Application name
 . Logo (CDN) URLs for the application
