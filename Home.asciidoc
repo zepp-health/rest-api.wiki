@@ -29,7 +29,7 @@ We'd like to help you build website or application by accessing user activity da
 
 == 2. App Registration
 
-Please send registration email to partner@huami.com, with a short introduction to your organization and your application. In the follow-up registration emails, typically you need to provide information about an application such as:
+Please send registration email to datapartner@huami.com, with a short introduction to your organization and your application. In the follow-up registration emails, typically you need to provide information about an application such as:
 
 . Application name
 . Logo (CDN) URLs for the application
