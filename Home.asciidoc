@@ -159,59 +159,10 @@ HTTP protocol should be strictly followed, including proper encoding of all the 
 |state
 |No
 |Anything you want to receive back from redirection
-
-|scope
-|No
-|Can be multiple "scope=SCOPE"s, or "scope=SCOPE;SCOPE". Each SCOPE syntax looks like the sample below (after encoding space ' ' to '+').
-
-[source,url,options="wrap"]
-----
-DATAintervalMONTHs+PROPERTY-PROPERTY@DEVICE@DEVICE,D9~17,D10~18
-----
 |====
 
 [cols=",,a"]
 |====
-|SCOPE portion| mandatory | description
-
-|DATA
-| Yes
-|profile/activity/sleep/motion/heartrate so far
-
-|interval
-| No
-|both "_daily" & "_hourly" activity/sleep so far unless specified individually
-
-|MONTHs
-| No
-|e.g. "6" months, All History will be authorized if none specified
-
-|+PROPERTY
-| No
-|can be multiple, for protected user data not to be authorized by default, e.g. "profile" property "weight" isn't included by default, 3rd party can ask for "weight" explicitly by specifying "scope=profile+weight" (after encoding space ' ' to '+')
-
-|-PROPERTY
-| No
-|can be multiple, to reduce bandwidth, e.g. "heartrate-sync" to exclude Sync Time
-
-|DEVICE
-| No
-|can be multiple, data @ all devices will be authorized if none specified. equator/MoonBeam/arc/pace so far
-
-|D9~18
-| No
-|can be multiple, data @ all dates/times will be authorized if none specified.
-D for day, such as
-
-* lower case 's' for Sunday
-* 'M' for Monday
-* 'T' for Tuesday
-* 'W' for Wednesday
-* 't' for Thursday
-* 'F' for Friday
-* upper case 'S' for Saturday
-
-Time range is optional, data @ whole day will be authorized if none specified. E.g. 10~18 for 10am through 6pm, default starting time is 0 if unspecified & default ending time is 24 if unspecified
 |====
 
 [cols=",a"]
@@ -223,7 +174,7 @@ Time range is optional, data @ whole day will be authorized if none specified. E
 * userId
 * gender
 * height
-* weight (excluded by default)
+* weight
 * nickName
 * avatar
 
